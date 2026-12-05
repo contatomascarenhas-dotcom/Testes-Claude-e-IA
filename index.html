@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Videoteca">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EDF1F5">
+<title>Videoteca</title>
+<style>
+:root{--bg:#EDF1F5;--card:#fff;--ink:#0F1B2D;--mute:#5B6B80;--line:#D5DDE6;--acc:#2347D9;--on:#fff;--bad:#B3261E;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0E141C;--card:#172230;--ink:#E7EEF7;--mute:#8FA0B5;--line:#26364A;--acc:#7F9BFF;--on:#0E141C;--bad:#FF8A80}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.4 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 0 calc(88px + env(safe-area-inset-bottom))}
+header{padding:18px 18px 6px}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.03em}
+#net{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:14px}
+main{padding:8px 16px}
+form{display:flex;gap:8px;margin:10px 0 14px}
+input[type=url],input[type=text]{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.pri,.sec{height:48px;padding:0 18px;border-radius:14px;font-weight:700}
+.pri{background:var(--acc);color:var(--on)}
+.sec{background:var(--card);border:1.5px solid var(--line)}
+.pri:disabled{opacity:.5}
+.txt{color:var(--acc);font-weight:600;padding:6px 0}
+.txt.bad{color:var(--bad)}
+.frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#player h2{font-size:18px;margin:12px 2px 2px;line-height:1.25}
+#player a{color:var(--acc);font-weight:600;font-size:14px;margin-left:2px}
+.row-h{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+h3{margin:0;font-size:17px}
+.list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.empty{color:var(--mute);padding:14px 2px;font-size:15px}
+.item{display:flex;gap:12px;width:100%;text-align:left;align-items:center;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.thumb{flex:none;width:116px;aspect-ratio:16/9;border-radius:10px;background:var(--line);object-fit:cover;display:grid;place-items:center;color:var(--mute);font-size:22px;overflow:hidden}
+.item .t{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item .m{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
+.off{display:flex;gap:6px;align-items:center}
+.off .item{flex:1}
+.off .txt{flex:none;padding:10px 6px}
+.meter{margin:12px 0 4px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.cap{color:var(--mute);font-size:13px;margin:0 2px}
+.card{margin:16px 0;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.card h3{margin-bottom:10px}
+.card .hint{color:var(--mute);font-size:13px;margin:10px 0 0}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-bottom:10px}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+#dl{margin:0}
+.bar{display:none;margin-top:10px}
+.bar.on{display:block}
+.bar .meter{margin:0 0 6px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav button{flex:1;height:52px;border-radius:16px;font-weight:700;color:var(--mute)}
+nav button[aria-selected=true]{background:var(--acc);color:var(--on)}
+nav b{margin-left:6px;font-size:13px;opacity:.85}
+#overlay{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#overlay .top{display:flex;align-items:center;gap:12px;padding:10px 16px;color:#fff}
+#overlay .top span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#overlay .top button{color:#fff;font-weight:700;padding:8px 4px}
+#vid{flex:1;min-height:0;width:100%;background:#000}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Videoteca</h1>
+  <p id="net" hidden>Sem internet. Só os vídeos da aba Offline funcionam.</p>
+</header>
+
+<main>
+  <section id="tab-ver">
+    <form id="f-yt" autocomplete="off">
+      <input id="yt" type="url" inputmode="url" placeholder="Cole o link do vídeo do YouTube" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Link do vídeo do YouTube">
+      <button class="pri" type="submit">Abrir</button>
+    </form>
+    <div id="player" hidden>
+      <div class="frame"><iframe id="ifr" title="Player do YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <h2 id="ytitle"></h2>
+      <a id="ylink" target="_blank" rel="noopener">Abrir no YouTube</a>
+    </div>
+    <div class="row-h"><h3>Recentes</h3><button id="clr" class="txt" type="button">Limpar</button></div>
+    <ul id="recent" class="list"></ul>
+  </section>
+
+  <section id="tab-off" hidden>
+    <div class="meter" aria-hidden="true"><i id="mbar"></i></div>
+    <p class="cap" id="quota">&nbsp;</p>
+
+    <div class="card">
+      <h3>Adicionar vídeo</h3>
+      <label class="sec filebtn" style="position:relative">Escolher arquivo do iPhone
+        <input id="file" type="file" accept="video/*" multiple>
+      </label>
+      <form id="dl" autocomplete="off">
+        <input id="url" type="url" inputmode="url" placeholder="Link direto do arquivo (.mp4, .webm)" autocapitalize="off" autocorrect="off" aria-label="Link direto do arquivo de vídeo">
+        <button id="go" class="pri" type="submit">Baixar</button>
+      </form>
+      <div class="bar" id="bar">
+        <div class="meter"><i id="pbar"></i></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="cap" id="ptxt"></span><button id="cancel" class="txt bad" type="button">Cancelar</button></div>
+      </div>
+      <p class="hint">Os vídeos ficam salvos dentro do navegador, neste iPhone. Links do YouTube não podem ser baixados aqui: os termos do YouTube não permitem. Para ver o YouTube offline, use o YouTube Premium.</p>
+    </div>
+
+    <div class="row-h"><h3>Salvos</h3><button id="clrall" class="txt bad" type="button" hidden>Remover todos</button></div>
+    <ul id="saved" class="list"></ul>
+  </section>
+</main>
+
+<nav role="tablist">
+  <button role="tab" id="b-ver" aria-selected="true" data-tab="ver">Assistir</button>
+  <button role="tab" id="b-off" aria-selected="false" data-tab="off">Offline<b id="count"></b></button>
+</nav>
+
+<div id="overlay" hidden>
+  <div class="top"><span id="ptitle"></span><button id="close" type="button">Fechar</button></div>
+  <video id="vid" controls playsinline></video>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const fmtB = n => n >= 1e9 ? (n/1e9).toFixed(1)+' GB' : n >= 1e6 ? Math.round(n/1e6)+' MB' : Math.max(1, Math.round(n/1e3))+' KB';
+const fmtT = s => { if (!s) return ''; s = Math.round(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h ? h+':'+pad(m) : m)+':'+pad(x); };
+let toastT;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => e.hidden = true, 4500); }
+
+/* ---------- abas ---------- */
+function tab(n) {
+  $('#tab-ver').hidden = n !== 'ver'; $('#tab-off').hidden = n !== 'off';
+  $('#b-ver').setAttribute('aria-selected', n === 'ver'); $('#b-off').setAttribute('aria-selected', n === 'off');
+  if (n === 'off') render();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => tab(b.dataset.tab));
+function net() { $('#net').hidden = navigator.onLine; }
+addEventListener('online', net); addEventListener('offline', net);
+
+/* ---------- YouTube (só assistir) ---------- */
+function ytId(t) {
+  t = t.trim();
+  if (/^[\w-]{11}$/.test(t)) return t;
+  let u; try { u = new URL(/^https?:\/\//i.test(t) ? t : 'https://' + t); } catch { return null; }
+  const h = u.hostname.replace(/^(www|m|music)\./, ''); let id = null;
+  if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+  else if (h === 'youtube.com' || h === 'youtube-nocookie.com') {
+    if (u.pathname === '/watch') id = u.searchParams.get('v');
+    else { const m = u.pathname.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})/); if (m) id = m[1]; }
+  }
+  return id && /^[\w-]{11}$/.test(id) ? id : null;
+}
+function recents() { try { return JSON.parse(localStorage.getItem('vt_rec') || '[]'); } catch { return []; } }
+function saveRec(a) { try { localStorage.setItem('vt_rec', JSON.stringify(a.slice(0, 15))); } catch {} }
+function renderRec() {
+  const a = recents();
+  $('#clr').hidden = !a.length;
+  $('#recent').innerHTML = a.length ? a.map(r => `<li><button class="item" data-yt="${esc(r.id)}"><img class="thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(r.id)}/mqdefault.jpg"><span class="t">${esc(r.title || r.id)}</span></button></li>`).join('') : '<li class="empty">Os vídeos que você abrir aparecem aqui.</li>';
+}
+function playYT(id) {
+  if (!navigator.onLine) return toast('Sem internet. Abra um vídeo da aba Offline.');
+  const old = recents().find(r => r.id === id);
+  $('#player').hidden = false;
+  $('#ifr').src = `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0`;
+  $('#ylink').href = 'https://www.youtube.com/watch?v=' + id;
+  $('#ytitle').textContent = old ? old.title : '';
+  saveRec([{ id, title: old ? old.title : '' }, ...recents().filter(r => r.id !== id)]); renderRec();
+  if (!old || !old.title) fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+    .then(r => r.json()).then(j => {
+      const b = recents(), x = b.find(r => r.id === id); if (!x) return;
+      x.title = j.title; saveRec(b); renderRec();
+      if ($('#ylink').href.endsWith(id)) $('#ytitle').textContent = j.title;
+    }).catch(() => {});
+  $('#player').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#f-yt').onsubmit = e => {
+  e.preventDefault();
+  const id = ytId($('#yt').value);
+  if (!id) return toast('Não reconheci esse link do YouTube.');
+  $('#yt').blur(); playYT(id);
+};
+$('#recent').onclick = e => { const b = e.target.closest('[data-yt]'); if (b) playYT(b.dataset.yt); };
+$('#clr').onclick = () => { saveRec([]); renderRec(); };
+
+/* ---------- banco local (IndexedDB) ---------- */
+let db;
+function openDB() {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open('videoteca', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('meta', { keyPath: 'id' }); r.result.createObjectStore('blobs'); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+}
+const tx = (stores, mode, fn) => new Promise((ok, no) => {
+  const t = db.transaction(stores, mode); let out;
+  t.oncomplete = () => ok(out && out.result);
+  t.onerror = t.onabort = () => no(t.error || new Error('abort'));
+  out = fn(t);
+});
+const listMeta = () => tx(['meta'], 'readonly', t => t.objectStore('meta').getAll());
+const getBlob = id => tx(['blobs'], 'readonly', t => t.objectStore('blobs').get(id));
+const saveVideo = (m, b) => tx(['meta', 'blobs'], 'readwrite', t => { t.objectStore('meta').put(m); t.objectStore('blobs').put(b, m.id); });
+const delVideos = ids => tx(['meta', 'blobs'], 'readwrite', t => ids.forEach(id => { t.objectStore('meta').delete(id); t.objectStore('blobs').delete(id); }));
+
+/* miniatura e duração a partir do próprio arquivo */
+function probe(blob) {
+  return new Promise(res => {
+    const u = URL.createObjectURL(blob), v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto';
+    let done = false, to;
+    const end = p => {
+      if (done) return; done = true; clearTimeout(to);
+      res({ dur: isFinite(v.duration) ? v.duration : 0, poster: p || null });
+      v.removeAttribute('src'); v.load(); URL.revokeObjectURL(u);
+    };
+    to = setTimeout(() => end(), 6000);
+    v.onerror = () => end();
+    v.onloadedmetadata = () => { try { v.currentTime = Math.min(1, (v.duration || 2) / 4); } catch { end(); } };
+    v.onseeked = () => {
+      try {
+        const w = 320, h = Math.round(w * (v.videoHeight || 9) / (v.videoWidth || 16)), c = document.createElement('canvas');
+        c.width = w; c.height = h; c.getContext('2d').drawImage(v, 0, 0, w, h);
+        end(c.toDataURL('image/jpeg', .7));
+      } catch { end(); }
+    };
+    v.src = u;
+  });
+}
+async function addBlob(blob, name, type) {
+  const id = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
+  const info = await probe(blob);
+  const m = { id, name: (name || 'Vídeo').replace(/\.[^.]+$/, '') || 'Vídeo', size: blob.size, type: blob.type || type || 'video/mp4', added: Date.now(), poster: info.poster, dur: info.dur };
+  try { await saveVideo(m, blob); }
+  catch (e) { throw new Error('Sem espaço para salvar este vídeo. Remova algum da lista e tente de novo.'); }
+}
+
+/* ---------- lista offline ---------- */
+let metas = {};
+async function render() {
+  const list = (await listMeta()) || [];
+  list.sort((a, b) => b.added - a.added);
+  metas = Object.fromEntries(list.map(m => [m.id, m]));
+  $('#count').textContent = list.length || '';
+  $('#clrall').hidden = !list.length;
+  $('#saved').innerHTML = list.length ? list.map(m => `<li class="off"><button class="item" data-play="${m.id}">${m.poster ? `<img class="thumb" alt="" src="${m.poster}">` : '<span class="thumb">▶</span>'}<span class="t">${esc(m.name)}<span class="m">${fmtB(m.size)}${m.dur ? ' · ' + fmtT(m.dur) : ''}</span></span></button><button class="txt bad" data-del="${m.id}" aria-label="Remover ${esc(m.name)}">Remover</button></li>`).join('') : '<li class="empty">Nenhum vídeo salvo. Escolha um arquivo ou cole um link direto.</li>';
+  quota();
+}
+async function quota() {
+  if (!(navigator.storage && navigator.storage.estimate)) return;
+  try {
+    const e = await navigator.storage.estimate();
+    $('#quota').textContent = fmtB(e.usage || 0) + ' usados' + (e.quota ? ' de cerca de ' + fmtB(e.quota) : '');
+    $('#mbar').style.width = e.quota ? Math.max(1, Math.min(100, e.usage / e.quota * 100)) + '%' : '0';
+  } catch {}
+}
+$('#saved').onclick = async e => {
+  const p = e.target.closest('[data-play]'), d = e.target.closest('[data-del]');
+  if (p) return abrir(p.dataset.play);
+  if (d) {
+    const m = metas[d.dataset.del];
+    if (m && confirm(`Remover "${m.name}" do iPhone?`)) { await delVideos([m.id]); try { localStorage.removeItem('vt_pos_' + m.id); } catch {} toast('Vídeo removido.'); render(); }
+  }
+};
+$('#clrall').onclick = async () => {
+  const ids = Object.keys(metas);
+  if (ids.length && confirm(`Remover os ${ids.length} vídeos salvos?`)) { await delVideos(ids); toast('Biblioteca esvaziada.'); render(); }
+};
+
+/* adicionar: arquivo do iPhone */
+$('#file').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  let ok = 0;
+  for (const f of files) {
+    toast(`Salvando ${f.name}…`);
+    try { await addBlob(f, f.name, f.type); ok++; } catch (err) { toast(err.message); break; }
+  }
+  if (ok) toast(ok === 1 ? 'Vídeo salvo.' : ok + ' vídeos salvos.');
+  render();
+};
+
+/* adicionar: link direto com progresso */
+let ctl = null;
+function busy(b) { $('#go').disabled = b; $('#bar').classList.toggle('on', b); if (!b) $('#pbar').style.width = '0'; }
+$('#cancel').onclick = () => ctl && ctl.abort();
+$('#dl').onsubmit = async e => {
+  e.preventDefault();
+  const url = $('#url').value.trim();
+  if (!/^https:\/\//i.test(url)) return toast('Cole um link que comece com https://');
+  if (ytId(url)) return toast('Links do YouTube não podem ser baixados aqui. Use o YouTube Premium para ver offline.');
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  ctl = new AbortController(); busy(true); $('#ptxt').textContent = 'Conectando…';
+  try {
+    const r = await fetch(url, { signal: ctl.signal });
+    if (!r.ok) throw new Error('O servidor respondeu com erro ' + r.status + '.');
+    const ct = (r.headers.get('content-type') || '').split(';')[0].trim();
+    if (/^text\//i.test(ct)) throw new Error('Esse link é uma página, não um arquivo de vídeo.');
+    const total = +r.headers.get('content-length') || 0; let blob;
+    if (r.body && r.body.getReader) {
+      const rd = r.body.getReader(), parts = []; let got = 0;
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break;
+        parts.push(value); got += value.length;
+        $('#ptxt').textContent = total ? `${fmtB(got)} de ${fmtB(total)}` : fmtB(got);
+        $('#pbar').style.width = total ? (got / total * 100) + '%' : '50%';
+      }
+      blob = new Blob(parts, { type: ct || 'video/mp4' });
+    } else blob = await r.blob();
+    $('#ptxt').textContent = 'Salvando…';
+    let name = 'Vídeo'; try { name = decodeURIComponent(new URL(url).pathname.split('/').pop()) || name; } catch {}
+    await addBlob(blob, name, ct);
+    $('#url').value = ''; toast('Vídeo baixado e salvo.');
+  } catch (err) {
+    toast(err.name === 'AbortError' ? 'Download cancelado.' : err instanceof TypeError ? 'Não deu para baixar. O link está errado ou o site não permite download pelo navegador.' : err.message);
+  } finally { ctl = null; busy(false); render(); }
+};
+
+/* ---------- tocar offline ---------- */
+let cur = null, lastSave = 0;
+async function abrir(id) {
+  const blob = await getBlob(id), m = metas[id];
+  if (!blob || !m) return toast('Não achei esse vídeo.');
+  cur = { id, url: URL.createObjectURL(blob) };
+  const v = $('#vid'); $('#ptitle').textContent = m.name;
+  let t = 0; try { t = +localStorage.getItem('vt_pos_' + id) || 0; } catch {}
+  v.onloadedmetadata = () => { if (t > 0 && v.duration && t < v.duration - 3) v.currentTime = t; };
+  v.src = cur.url; $('#overlay').hidden = false; v.play().catch(() => {});
+}
+function savePos() { const v = $('#vid'); if (cur && v.currentTime > 0) try { localStorage.setItem('vt_pos_' + cur.id, v.currentTime); } catch {} }
+$('#vid').ontimeupdate = () => { const n = Date.now(); if (n - lastSave > 5000) { lastSave = n; savePos(); } };
+$('#vid').onpause = savePos;
+$('#close').onclick = () => {
+  const v = $('#vid'); savePos(); v.pause(); v.removeAttribute('src'); v.load();
+  if (cur) URL.revokeObjectURL(cur.url); cur = null; $('#overlay').hidden = true;
+};
+
+/* ---------- início ---------- */
+(async () => {
+  renderRec(); net();
+  try { db = await openDB(); } catch { return toast('Este navegador não deixou criar o armazenamento offline.'); }
+  await render();
+  if (!navigator.onLine) tab('off');
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
