@@ -3,17 +3,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Imagens Leo"><meta name="theme-color" content="#1f93ee" id=tc>
 <script>try{document.documentElement.dataset.theme=localStorage.pin_t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <title>Imagens Leo</title>
+<link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--bg:#f4f9ff;--fg:#14212e;--mu:#5f7284;--cd:#e0eefb;--r:#1f93ee;color-scheme:light}
 :root[data-theme=dark]{--bg:#0e1620;--fg:#eaf2fa;--mu:#98aabb;--cd:#1b2a3a;--r:#3aa6f5;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 "Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 button,input,a.bt{font:inherit;color:inherit}
 button,a.bt{border:0;border-radius:24px;padding:11px 16px;background:var(--cd);cursor:pointer;text-decoration:none;text-align:center;display:inline-block}
 button.pri{background:var(--r);color:#fff;font-weight:600}
-input[type=text],input:not([type]){width:100%;border:0;border-radius:24px;background:var(--cd);padding:12px 16px;outline:0}
+input[type=text],input[type=search],input:not([type]){width:100%;min-width:0;-webkit-appearance:none;appearance:none;border:0;border-radius:24px;background:var(--cd);padding:12px 16px;outline:0}
 .ic{flex:none;width:40px;height:40px;padding:0;border-radius:50%;font-size:18px}
-.top{display:flex;align-items:center;gap:10px}.lg{color:var(--r);font-size:19px;font-weight:700;white-space:nowrap}#f{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:10px}.lg{color:var(--r);font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}#f{flex:1;min-width:0}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
 #chip{margin-top:8px}#chip button{padding:6px 12px}
 main{padding:4px 8px}
@@ -22,7 +24,7 @@ main{padding:4px 8px}
 .pin{break-inside:avoid;margin:0 0 8px;border-radius:16px;overflow:hidden;background:var(--cd);cursor:pointer}
 .pin img{display:block;width:100%;height:auto}
 .bn{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--bg);border-top:1px solid var(--cd);padding-bottom:env(safe-area-inset-bottom)}
-.bn button{flex:1;background:none;border-radius:0;padding:10px 0 8px;font-size:12px;color:var(--mu)}
+.bn button{flex:1;background:none;border-radius:0;padding:10px 0 8px;font-size:12px;font-weight:500;color:var(--mu)}
 .bn button b{display:block;font-size:20px;font-weight:400}.bn .on{color:var(--r);font-weight:600}
 .card{background:var(--cd);border-radius:18px;padding:14px;margin:10px 4px}
 .card h3,.card p{margin:0 0 8px}small,.mu{color:var(--mu)}
@@ -42,10 +44,12 @@ main{padding:4px 8px}
 #bar::-webkit-progress-bar{background:transparent}#bar::-webkit-progress-value{background:var(--r)}
 #toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;z-index:60;max-width:90%}
 .cen{text-align:center;padding:20px;color:var(--mu)}
-h2{margin:12px 6px 4px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:0;border-radius:16px;padding:8px 10px}
+h2{margin:14px 6px 4px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.card h3{font-size:18px;font-weight:700}button{font-weight:600}.vb h3{font-weight:700;font-size:18px}
 </style></head><body>
 <progress id=bar max=100 value=0 hidden></progress>
-<header id=hd><div class=top><b class=lg>Imagens Leo</b><form id=f><input id=q type=search enterkeyhint=search placeholder="Pesquisar (inglês funciona melhor)" autocomplete=off></form><button id=th class=ic aria-label="Alternar modo claro e escuro"></button></div><div id=chip hidden></div></header>
+<header id=hd><div class=top><b class=lg>Imagens Leo</b><form id=f><input id=q type=search enterkeyhint=search placeholder="Pesquisar imagens" autocomplete=off></form><button id=th class=ic aria-label="Alternar modo claro e escuro"></button></div><div id=chip hidden></div></header>
 <main>
 <section id=v-home><div id=offb class=card hidden>Sem conexão: mostrando suas imagens baixadas.</div><div id=grid class=g></div><div id=sp class=cen hidden>Carregando…</div></section>
 <section id=v-off hidden>
@@ -63,12 +67,20 @@ h2{margin:12px 6px 4px}
  <div id=ad hidden><div class=row><button id=ab>←</button><button id=ren>✎</button><button id=dal>⬇</button><button id=del>🗑</button></div><h2 id=an></h2><div id=agrid class=g></div><p id=aem class=cen hidden>Álbum vazio. Salve imagens pelo botão “Salvar”.</p></div>
 </section>
 <section id=v-alg hidden>
- <h2>Algoritmo</h2>
- <div class=card><p>Seu feed segue o que você pesquisa. Quanto mais você busca um tema, mais ele aparece no Início.</p>
+ <h2>Ajustes</h2>
+ <div class=card><h3>Algoritmo</h3><p>Seu feed segue o que você pesquisa. Quanto mais você busca um tema, mais ele aparece no Início.</p>
   <div id=ints></div><div class=row><button id=rst class=pri>🧹 Limpar algoritmo</button></div></div>
+ <div class=card><h3>Fontes de imagens</h3>
+  <p class=mu>Para fotos de alta qualidade, cole chaves gratuitas do Pexels e do Pixabay. O Pinterest não libera suas imagens para um site simples como este.</p>
+  <input id=kpx placeholder="Chave do Pexels" autocomplete=off autocapitalize=off autocorrect=off spellcheck=false><div style="height:8px"></div>
+  <input id=kpb placeholder="Chave do Pixabay" autocomplete=off autocapitalize=off autocorrect=off spellcheck=false>
+  <label class=li><input type=checkbox id=kc> Incluir Wikimedia Commons</label>
+  <label class=li>Idioma da pesquisa <select id=kl style="margin-left:auto"><option value=pt>Português</option><option value=en>English</option></select></label>
+  <div class=row><button id=ksv class=pri>Salvar fontes</button></div>
+  <p class=mu>Chaves grátis em pexels.com/api e pixabay.com/api/docs. Ficam salvas só neste aparelho.</p></div>
 </section>
 </main>
-<nav class=bn><button data-v=home class=on><b>🏠</b>Início</button><button data-v=off><b>📥</b>Offline</button><button data-v=alb><b>📌</b>Álbuns</button><button data-v=alg><b>🧠</b>Algoritmo</button></nav>
+<nav class=bn><button data-v=home class=on><b>🏠</b>Início</button><button data-v=off><b>📥</b>Offline</button><button data-v=alb><b>📌</b>Álbuns</button><button data-v=alg><b>⚙️</b>Ajustes</button></nav>
 
 <div id=vw class=ov hidden><div class=vb><button class=x id=vx>✕</button><img id=vimg alt=""><h3 id=vt></h3>
  <div class=row><button id=bs class=pri></button><button id=bo></button></div>
@@ -80,8 +92,10 @@ h2{margin:12px 6px 4px}
 <script>
 const $=s=>document.querySelector(s),L=(k,d)=>{try{return JSON.parse(localStorage[k])||d}catch(e){return d}},V=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DEF=['landscape','architecture','food','cat','flowers','interior design','street art','mountains','vintage photograph','garden','classic car','fashion','ocean','city night','painting','forest','dog','sunset'];
-let D=L('pin_d',null)||{albums:[{id:'a0',name:'Salvos',ids:[]}],pins:{}},F=L('pin_f',null)||{terms:{}},ST=L('pin_s',null)||{auto:false};
+const DEFP=['paisagem','arquitetura','comida','gato','flores','decoração de interiores','arte de rua','montanhas','fotografia antiga','jardim','carro clássico','moda','oceano','cidade à noite','pintura','floresta','cachorro','pôr do sol'];
+const DEFE=['landscape','architecture','food','cat','flowers','interior design','street art','mountains','vintage photograph','garden','classic car','fashion','ocean','city night','painting','forest','dog','sunset'];
+let D=L('pin_d',null)||{albums:[{id:'a0',name:'Salvos',ids:[]}],pins:{}},F=L('pin_f',null)||{terms:{}},ST=L('pin_s',null)||{auto:false},K=L('pin_k',null)||{px:'',pb:'',c:true,lang:'pt'};
+const defs=()=>K.lang=='en'?DEFE:DEFP;
 const P={},OFF={},BU={},seen=new Set(),offs={};
 let mode={t:'home'},busy=false,end=false,cur=null,curAlb=null,sug=[];
 const S=p=>BU[p.id]||p.u;
@@ -96,16 +110,27 @@ async function dlMany(ps){ps=ps.filter(p=>p&&!OFF[p.id]);if(!ps.length)return to
  await Promise.all([1,2,3,4].map(async()=>{while(q.length){try{await dl(q.shift())}catch(e){bad++}bar.value=++n/ps.length*100}}));
  bar.hidden=true;toast(bad?`${n-bad} baixadas, ${bad} falharam (espaço ou conexão)`:`${n} imagens baixadas`);renderOff()}
 // ---------- Fonte de imagens: Wikimedia Commons ----------
-async function fetchTerm(t,off){
+async function srcC(t,off){
  const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsroffset='+off+'&gsrsearch='+encodeURIComponent(t+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=600';
  const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
  return Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).map(p=>{const i=(p.imageinfo||[])[0];
   if(!i||!/jpeg|png|webp/.test(i.mime)||i.width<500||!i.thumburl)return null;
-  return{id:''+p.pageid,t:p.title.replace(/^File:/,'').replace(/\.\w+$/,'').replace(/_/g,' '),u:i.thumburl,w:i.thumbwidth,h:i.thumbheight,l:i.descriptionurl}}).filter(Boolean)}
+  return{id:'c'+p.pageid,t:p.title.replace(/^File:/,'').replace(/\.\w+$/,'').replace(/_/g,' '),u:i.thumburl,w:i.thumbwidth,h:i.thumbheight,l:i.descriptionurl}}).filter(Boolean)}
+async function srcPx(t,pg){const r=await fetch('https://api.pexels.com/v1/search?per_page=30&page='+pg+'&locale='+(K.lang=='en'?'en-US':'pt-BR')+'&query='+encodeURIComponent(t),{headers:{Authorization:K.px}});
+ if(!r.ok)throw{src:1,message:'Pexels: chave inválida ou limite atingido'};
+ return((await r.json()).photos||[]).map(p=>({id:'x'+p.id,t:p.alt||t,u:p.src.large,w:p.width,h:p.height,l:p.url}))}
+async function srcPb(t,pg){const r=await fetch('https://pixabay.com/api/?image_type=photo&safesearch=true&per_page=30&page='+pg+'&lang='+K.lang+'&key='+encodeURIComponent(K.pb)+'&q='+encodeURIComponent(t));
+ if(!r.ok)throw{src:1,message:'Pixabay: chave inválida ou limite atingido'};
+ return((await r.json()).hits||[]).map(p=>({id:'b'+p.id,t:p.tags||t,u:p.webformatURL,w:p.webformatWidth,h:p.webformatHeight,l:p.pageURL}))}
+async function fetchTerm(t,off){const pg=off/30+1,jobs=[];
+ if(K.px)jobs.push(srcPx(t,pg));if(K.pb)jobs.push(srcPb(t,pg));if(K.c||!jobs.length)jobs.push(srcC(t,off));
+ const rs=await Promise.allSettled(jobs),ok=rs.filter(r=>r.status=='fulfilled').map(r=>r.value);
+ rs.forEach(r=>{if(r.status=='rejected'&&r.reason&&r.reason.src)toast(r.reason.message)});
+ if(!ok.length)throw 0;const out=[];for(let i=0;ok.some(a=>i<a.length);i++)ok.forEach(a=>a[i]&&out.push(a[i]));return out}
 // ---------- Algoritmo (segue as pesquisas) ----------
 function learn(q){q=q.toLowerCase();for(const k in F.terms){F.terms[k]*=.95;if(F.terms[k]<.2)delete F.terms[k]}F.terms[q]=(F.terms[q]||0)+1;V('pin_f',F);renderAlg()}
 function pick(){const ts=Object.entries(F.terms),tot=ts.reduce((a,[,w])=>a+w,0),out=[];
- for(let i=0;i<3;i++){let t;if(ts.length&&Math.random()<.75){let r=Math.random()*tot;for(const[k,w]of ts){if((r-=w)<=0){t=k;break}}t=t||ts[0][0]}else t=DEF[Math.random()*DEF.length|0];if(!out.includes(t))out.push(t)}return out}
+ for(let i=0;i<3;i++){let t;if(ts.length&&Math.random()<.75){let r=Math.random()*tot;for(const[k,w]of ts){if((r-=w)<=0){t=k;break}}t=t||ts[0][0]}else t=defs()[Math.random()*defs().length|0];if(!out.includes(t))out.push(t)}return out}
 function renderAlg(){const ts=Object.entries(F.terms).sort((a,b)=>b[1]-a[1]);
  $('#ints').innerHTML=ts.length?ts.map(([k])=>`<span class=ch>${esc(k)} <button data-k="${esc(k)}" style="padding:0 6px;background:none">✕</button></span>`).join(''):'<p class=mu>Algoritmo limpo: o Início mostra temas variados.</p>'}
 // ---------- Feed ----------
@@ -171,6 +196,9 @@ $('#gen').onclick=async()=>{const b=$('#gen');b.disabled=true;const out=[],ids=n
 $('#dall').onclick=()=>dlMany(sug);
 $('#clr').onclick=async()=>{if(!confirm('Apagar todas as imagens baixadas? Seus álbuns continuam.'))return;await tx('readwrite',s=>s.clear());for(const k in OFF)undl2(k);renderOff()};
 function undl2(k){if(BU[k]){URL.revokeObjectURL(BU[k]);delete BU[k]}delete OFF[k]}
+// ---------- Fontes de imagens ----------
+function renderK(){$('#kpx').value=K.px;$('#kpb').value=K.pb;$('#kc').checked=K.c;$('#kl').value=K.lang}
+$('#ksv').onclick=()=>{K.px=$('#kpx').value.trim();K.pb=$('#kpb').value.trim();K.c=$('#kc').checked;K.lang=$('#kl').value;V('pin_k',K);toast('Fontes salvas');mode={t:'home'};chip();go('home');feed(true)};
 // ---------- Tema claro/escuro ----------
 function applyTheme(t){document.documentElement.dataset.theme=t;$('#th').textContent=t=='dark'?'☀️':'🌙';$('#tc').content=t=='dark'?'#0e1620':'#1f93ee'}
 $('#th').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';try{localStorage.pin_t=t}catch(e){}applyTheme(t)};
@@ -183,5 +211,5 @@ $('#ints').onclick=e=>{const k=e.target.dataset.k;if(k){delete F.terms[k];V('pin
  try{(await tx('readonly',s=>s.getAll())||[]).forEach(r=>{OFF[r.id]=r.meta;BU[r.id]=URL.createObjectURL(r.blob)})}catch(e){}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
- renderAlb();renderAlg();renderOff();feed(true)})();
+ renderK();renderAlb();renderAlg();renderOff();feed(true)})();
 </script></body></html>
