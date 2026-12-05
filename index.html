@@ -1,0 +1,231 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Imagens Leo"><meta name="theme-color" content="#1f93ee" id=tc>
+<script>try{document.documentElement.dataset.theme=localStorage.pin_t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<title>Imagens Leo</title>
+<link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f9ff;--fg:#14212e;--mu:#5f7284;--cd:#e0eefb;--r:#1f93ee;color-scheme:light}
+:root[data-theme=dark]{--bg:#0e1620;--fg:#eaf2fa;--mu:#98aabb;--cd:#1b2a3a;--r:#3aa6f5;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 "Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+button,input,a.bt{font:inherit;color:inherit}
+button,a.bt{border:0;border-radius:24px;padding:11px 16px;background:var(--cd);cursor:pointer;text-decoration:none;text-align:center;display:inline-block}
+button.pri{background:var(--r);color:#fff;font-weight:600}
+input[type=text],input[type=search],input:not([type]){width:100%;min-width:0;-webkit-appearance:none;appearance:none;border:0;border-radius:24px;background:var(--cd);padding:12px 16px;outline:0}
+.ic{flex:none;width:40px;height:40px;padding:0;border-radius:50%;font-size:18px}
+.top{display:flex;align-items:center;gap:10px}.lg{background:none;padding:0;border-radius:0;color:var(--r);font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}#f{flex:1;min-width:0}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+#chip{margin-top:8px}#chip button{padding:6px 12px}
+main{padding:4px 8px}
+.g{column-count:2;column-gap:8px}
+@media(min-width:600px){.g{column-count:3}}@media(min-width:900px){.g{column-count:4}}@media(min-width:1300px){.g{column-count:6}}
+.pin{break-inside:avoid;margin:0 0 8px;border-radius:16px;overflow:hidden;background:var(--cd);cursor:pointer}
+.pin img{display:block;width:100%;height:auto}
+.bn{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--bg);border-top:1px solid var(--cd);padding-bottom:env(safe-area-inset-bottom)}
+.bn button{flex:1;background:none;border-radius:0;padding:10px 0 8px;font-size:12px;font-weight:500;color:var(--mu)}
+.bn button b{display:block;font-size:20px;font-weight:400}.bn .on{color:var(--r);font-weight:600}
+.card{background:var(--cd);border-radius:18px;padding:14px;margin:10px 4px}
+.card h3,.card p{margin:0 0 8px}small,.mu{color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.row>*{flex:1}
+.ab{display:inline-block;width:calc(50% - 8px);margin:4px;vertical-align:top;cursor:pointer}
+@media(min-width:700px){.ab{width:calc(25% - 8px)}}
+.ab .cv{aspect-ratio:1;border-radius:16px;background:var(--cd);overflow:hidden;display:grid;place-items:center;font-size:32px}
+.ab img{width:100%;height:100%;object-fit:cover}.ab b{display:block;margin-top:4px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 10px 20px}
+.ov[hidden],[hidden]{display:none!important}#pk{z-index:30;align-items:center}
+.vb{background:var(--bg);border-radius:24px;padding:12px;width:100%;max-width:560px;position:relative}
+.vb .g{column-count:2}
+.vb>img{width:100%;border-radius:16px;display:block;background:var(--cd)}.vb h3{margin:10px 4px}
+.x{position:sticky;top:8px;float:right;margin:6px 6px -44px 0;z-index:3;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.li{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--cd)}.li small{margin-left:auto}
+.ch{display:inline-flex;gap:6px;align-items:center;background:var(--bg);border-radius:20px;padding:6px 12px;margin:3px}
+#bar{position:fixed;top:0;left:0;right:0;width:100%;height:4px;z-index:50;appearance:none;border:0}
+#bar::-webkit-progress-bar{background:transparent}#bar::-webkit-progress-value{background:var(--r)}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;z-index:60;max-width:90%}
+.cen{text-align:center;padding:20px;color:var(--mu)}
+select{font:inherit;color:var(--fg);background:var(--bg);border:0;border-radius:16px;padding:8px 10px}
+h2{margin:14px 6px 4px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.card h3{font-size:18px;font-weight:700}button{font-weight:600}.vb h3{font-weight:700;font-size:18px}
+</style></head><body>
+<progress id=bar max=100 value=0 hidden></progress>
+<header id=hd><div class=top><button id=lg class=lg aria-label="Voltar ao feed">Imagens Leo</button><form id=f><input id=q type=search enterkeyhint=search placeholder="Pesquisar imagens" autocomplete=off></form><button id=th class=ic aria-label="Alternar modo claro e escuro"></button></div><div id=chip hidden></div></header>
+<main>
+<section id=v-home><div id=offb class=card hidden>Sem conexão: mostrando suas imagens baixadas.</div><div id=grid class=g></div><div id=sp class=cen hidden>Carregando…</div></section>
+<section id=v-off hidden>
+ <h2>Offline</h2>
+ <div class=card><h3>Salvos offline</h3><p id=osv class=mu></p>
+  <label class=li><input type=checkbox id=auto> Baixar automaticamente o que eu salvar</label>
+  <div class=row><button id=dsv class=pri>⬇ Baixar todos os salvos</button></div></div>
+ <div class=card><h3>200 sugestões para ver offline</h3><p class=mu>Escolhidas pelo seu algoritmo. Toque em uma imagem para ver ou baixe todas de uma vez.</p>
+  <div class=row><button id=gen class=pri>✨ Sugerir 200 imagens</button><button id=dall hidden>⬇ Baixar todas</button></div><p id=gst class=mu></p><div id=sg class=g></div></div>
+ <div class=card><h3>Baixadas</h3><p id=ocnt class=mu></p><div class=row><button id=clr>🗑 Apagar downloads</button></div></div>
+ <div id=og class=g></div>
+</section>
+<section id=v-alb hidden>
+ <div id=al><h2>Meus álbuns</h2><div id=albs></div></div>
+ <div id=ad hidden><div class=row><button id=ab>←</button><button id=ren>✎</button><button id=dal>⬇</button><button id=del>🗑</button></div><h2 id=an></h2><div id=agrid class=g></div><p id=aem class=cen hidden>Álbum vazio. Salve imagens pelo botão “Salvar”.</p></div>
+</section>
+<section id=v-alg hidden>
+ <h2>Ajustes</h2>
+ <div class=card><h3>Algoritmo</h3><p>Seu feed segue o que você pesquisa e o que você salva. Quanto mais um tema aparece, mais ele volta no Início.</p>
+  <div id=ints></div><div class=row><button id=rst class=pri>🧹 Limpar algoritmo</button></div></div>
+ <div class=card><h3>Fontes de imagens</h3>
+  <p class=mu>Para fotos de alta qualidade, cole chaves gratuitas do Pexels e do Pixabay. O Pinterest não libera suas imagens para um site simples como este.</p>
+  <input id=kpx placeholder="Chave do Pexels" autocomplete=off autocapitalize=off autocorrect=off spellcheck=false><div style="height:8px"></div>
+  <input id=kpb placeholder="Chave do Pixabay" autocomplete=off autocapitalize=off autocorrect=off spellcheck=false>
+  <label class=li><input type=checkbox id=kc> Incluir Wikimedia Commons</label>
+  <label class=li>Idioma da pesquisa <select id=kl style="margin-left:auto"><option value=pt>Português</option><option value=en>English</option></select></label>
+  <div class=row><button id=ksv class=pri>Salvar fontes</button></div>
+  <p class=mu>Chaves grátis em pexels.com/api e pixabay.com/api/docs. Ficam salvas só neste aparelho.</p></div>
+</section>
+</main>
+<nav class=bn><button data-v=home class=on><b>🏠</b>Início</button><button data-v=off><b>📥</b>Offline</button><button data-v=alb><b>📌</b>Álbuns</button><button data-v=alg><b>⚙️</b>Ajustes</button></nav>
+
+<div id=vw class=ov hidden><div class=vb><button class=x id=vx>✕</button><img id=vimg alt=""><h3 id=vt></h3>
+ <div class=row><button id=bs class=pri></button><button id=bo></button></div>
+ <div class=row><button id=bm>🔎 Parecidos</button><a id=bl class=bt target=_blank rel=noopener>↗ Fonte</a></div>
+ <h3 style="margin:18px 4px 8px">Mais como este</h3><div id=rg class=g></div><div id=rsp class=cen hidden>Carregando…</div></div></div>
+<div id=pk class=ov hidden><div class=vb><button class=x id=px>✕</button><h3>Salvar em…</h3><div id=pl></div>
+ <form id=pn class=row><input id=pi placeholder="Novo álbum" maxlength=40><button class=pri style="flex:0 0 auto">Criar</button></form></div></div>
+<div id=toast hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),L=(k,d)=>{try{return JSON.parse(localStorage[k])||d}catch(e){return d}},V=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DEFP=['paisagem','arquitetura','comida','gato','flores','decoração de interiores','arte de rua','montanhas','fotografia antiga','jardim','carro clássico','moda','oceano','cidade à noite','pintura','floresta','cachorro','pôr do sol'];
+const DEFE=['landscape','architecture','food','cat','flowers','interior design','street art','mountains','vintage photograph','garden','classic car','fashion','ocean','city night','painting','forest','dog','sunset'];
+let D=L('pin_d',null)||{albums:[{id:'a0',name:'Salvos',ids:[]}],pins:{}},F=L('pin_f',null)||{terms:{}},ST=L('pin_s',null)||{auto:false},K=L('pin_k',null)||{px:'',pb:'',c:true,lang:'pt'};
+const defs=()=>K.lang=='en'?DEFE:DEFP;
+const P={},OFF={},BU={},seen=new Set(),offs={};
+let mode={t:'home'},busy=false,end=false,cur=null,curAlb=null,sug=[];
+const S=p=>BU[p.id]||p.u;
+const card=p=>`<div class=pin data-id="${p.id}"><img src="${S(p)}" loading=lazy alt="${esc(p.t)}" width="${p.w}" height="${p.h}"></div>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,2600)}
+// ---------- IndexedDB (imagens baixadas) ----------
+const DB=new Promise((ok,no)=>{const r=indexedDB.open('pins',1);r.onupgradeneeded=()=>r.result.createObjectStore('o',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=async(m,f)=>{const d=await DB;return new Promise((ok,no)=>{const t=d.transaction('o',m),q=f(t.objectStore('o'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})};
+async function dl(p){if(OFF[p.id])return;const r=await fetch(p.u);if(!r.ok)throw 0;const b=await r.blob();await tx('readwrite',s=>s.put({id:p.id,meta:p,blob:b}));OFF[p.id]=p;BU[p.id]=URL.createObjectURL(b)}
+async function undl(id){await tx('readwrite',s=>s.delete(id));delete OFF[id];if(BU[id]){URL.revokeObjectURL(BU[id]);delete BU[id]}}
+async function dlMany(ps){ps=ps.filter(p=>p&&!OFF[p.id]);if(!ps.length)return toast('Tudo já está offline');const bar=$('#bar'),q=[...ps];let n=0,bad=0;bar.hidden=false;bar.value=0;
+ await Promise.all([1,2,3,4].map(async()=>{while(q.length){try{await dl(q.shift())}catch(e){bad++}bar.value=++n/ps.length*100}}));
+ bar.hidden=true;toast(bad?`${n-bad} baixadas, ${bad} falharam (espaço ou conexão)`:`${n} imagens baixadas`);renderOff()}
+// ---------- Fonte de imagens: Wikimedia Commons ----------
+async function srcC(t,off){
+ const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=30&gsroffset='+off+'&gsrsearch='+encodeURIComponent(t+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=600';
+ const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
+ return Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).map(p=>{const i=(p.imageinfo||[])[0];
+  if(!i||!/jpeg|png|webp/.test(i.mime)||i.width<500||!i.thumburl)return null;
+  return{id:'c'+p.pageid,t:p.title.replace(/^File:/,'').replace(/\.\w+$/,'').replace(/_/g,' '),u:i.thumburl,w:i.thumbwidth,h:i.thumbheight,l:i.descriptionurl}}).filter(Boolean)}
+async function srcPx(t,pg){const r=await fetch('https://api.pexels.com/v1/search?per_page=30&page='+pg+'&locale='+(K.lang=='en'?'en-US':'pt-BR')+'&query='+encodeURIComponent(t),{headers:{Authorization:K.px}});
+ if(!r.ok)throw{src:1,message:'Pexels: chave inválida ou limite atingido'};
+ return((await r.json()).photos||[]).map(p=>({id:'x'+p.id,t:p.alt||t,u:p.src.large,w:p.width,h:p.height,l:p.url}))}
+async function srcPb(t,pg){const r=await fetch('https://pixabay.com/api/?image_type=photo&safesearch=true&per_page=30&page='+pg+'&lang='+K.lang+'&key='+encodeURIComponent(K.pb)+'&q='+encodeURIComponent(t));
+ if(!r.ok)throw{src:1,message:'Pixabay: chave inválida ou limite atingido'};
+ return((await r.json()).hits||[]).map(p=>({id:'b'+p.id,t:p.tags||t,u:p.webformatURL,w:p.webformatWidth,h:p.webformatHeight,l:p.pageURL}))}
+async function fetchTerm(t,off){const pg=off/30+1,jobs=[];
+ if(K.px)jobs.push(srcPx(t,pg));if(K.pb)jobs.push(srcPb(t,pg));if(K.c||!jobs.length)jobs.push(srcC(t,off));
+ const rs=await Promise.allSettled(jobs),ok=rs.filter(r=>r.status=='fulfilled').map(r=>r.value);
+ rs.forEach(r=>{if(r.status=='rejected'&&r.reason&&r.reason.src)toast(r.reason.message)});
+ if(!ok.length)throw 0;const out=[];for(let i=0;ok.some(a=>i<a.length);i++)ok.forEach(a=>a[i]&&out.push(a[i]));out.forEach(p=>p.q=t);return out}
+// ---------- Algoritmo (segue as pesquisas) ----------
+function learn(q){q=q.toLowerCase();for(const k in F.terms){F.terms[k]*=.95;if(F.terms[k]<.2)delete F.terms[k]}F.terms[q]=(F.terms[q]||0)+1;V('pin_f',F);renderAlg()}
+function weights(){const w={...F.terms};Object.values(D.pins).forEach(p=>{const k=topic(p);if(k)w[k]=(w[k]||0)+.6});return w}
+function pick(){const ts=Object.entries(weights()),tot=ts.reduce((a,[,w])=>a+w,0),out=[];
+ for(let i=0;i<3;i++){let t;if(ts.length&&Math.random()<.75){let r=Math.random()*tot;for(const[k,w]of ts){if((r-=w)<=0){t=k;break}}t=t||ts[0][0]}else t=defs()[Math.random()*defs().length|0];if(!out.includes(t))out.push(t)}return out}
+function renderAlg(){const ts=Object.entries(F.terms).sort((a,b)=>b[1]-a[1]),sv={};
+ Object.values(D.pins).forEach(p=>{const k=topic(p);if(k)sv[k]=(sv[k]||0)+1});const ss=Object.entries(sv).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $('#ints').innerHTML=(ts.length?'<p class=mu>Das suas pesquisas:</p>'+ts.map(([k])=>`<span class=ch>${esc(k)} <button data-k="${esc(k)}" style="padding:0 6px;background:none">✕</button></span>`).join(''):'<p class=mu>Nenhuma pesquisa guardada.</p>')+(ss.length?'<p class=mu>Dos seus pins salvos:</p>'+ss.map(([k])=>`<span class=ch>${esc(k)}</span>`).join(''):'')}
+// ---------- Feed ----------
+async function more(){const ts=mode.t=='search'?[mode.q]:pick();
+ const rs=await Promise.all(ts.map(t=>{const o=offs[t]||0;offs[t]=o+30;return fetchTerm(t,o).catch(()=>null)}));
+ if(rs.every(r=>r===null))throw 0;const out=[];rs.forEach(r=>(r||[]).forEach(p=>{if(!seen.has(p.id)){seen.add(p.id);out.push(p)}}));
+ return mode.t=='home'?out.sort(()=>Math.random()-.5):out}
+async function feed(reset){if(busy||(end&&!reset))return;
+ if(reset){$('#grid').innerHTML='';seen.clear();for(const k in offs)delete offs[k];end=false;window.scrollTo(0,0)}
+ busy=true;$('#sp').hidden=false;let n=0;
+ try{for(let t=0;t<3&&n<12;t++){const ps=await more();if(!ps.length&&mode.t=='search')break;ps.forEach(p=>P[p.id]=p);$('#grid').insertAdjacentHTML('beforeend',ps.map(card).join(''));n+=ps.length}
+  $('#offb').hidden=true;if(!n)end=true}
+ catch(e){end=true;$('#offb').hidden=false;if(reset||!$('#grid').children.length){$('#grid').innerHTML=Object.values(OFF).map(card).join('')}}
+ busy=false;$('#sp').hidden=true;
+ if(!end&&document.body.scrollHeight<innerHeight*1.5)feed()}
+addEventListener('scroll',()=>{if(!$('#v-home').hidden&&innerHeight+scrollY>document.body.scrollHeight-1200)feed()},{passive:true});
+function chip(){const c=$('#chip');if(mode.t=='search'){c.hidden=false;c.innerHTML=`<button>Resultados: ${esc(mode.q)} ✕</button>`}else c.hidden=true}
+$('#lg').onclick=()=>{$('#q').value='';$('#q').blur();mode={t:'home'};chip();go('home');feed(true)};
+$('#chip').onclick=()=>{mode={t:'home'};chip();feed(true)};
+function search(q){q=q.trim();if(!q)return;learn(q);mode={t:'search',q};chip();go('home');feed(true)}
+$('#f').onsubmit=e=>{e.preventDefault();$('#q').blur();search($('#q').value)};
+// ---------- Navegação ----------
+function go(v){['home','off','alb','alg'].forEach(x=>$('#v-'+x).hidden=x!=v);document.querySelectorAll('.bn button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+ $('#hd').hidden=v!='home';if(v=='off')renderOff();if(v=='alb'){curAlb=null;renderAlb()}if(v=='alg')renderAlg();scrollTo(0,0)}
+document.querySelector('.bn').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+// ---------- Visualizador e álbuns ----------
+const find=id=>P[id]||D.pins[id]||OFF[id];
+document.addEventListener('click',e=>{const c=e.target.closest('.pin');if(c)view(find(c.dataset.id))});
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG'&&e.target.closest('.pin'))e.target.closest('.pin').remove()},true);
+function view(p){if(!p)return;cur=p;$('#vimg').src=S(p);$('#vt').textContent=p.t;$('#bl').href=p.l||'#';upd();$('#vw').hidden=false;$('#vw').scrollTop=0;relStart(p)}
+function upd(){const n=D.albums.filter(a=>a.ids.includes(cur.id)).length;$('#bs').textContent=n?`✓ Salvo (${n})`:'💾 Salvar';$('#bo').textContent=OFF[cur.id]?'✓ Offline · remover':'⬇ Baixar offline'}
+function closeV(){$('#vw').hidden=true;renderAlb();if(curAlb)openAlb(curAlb);renderOff()}
+$('#vx').onclick=closeV;$('#vw').onclick=e=>{if(e.target==$('#vw'))closeV()};
+$('#bs').onclick=()=>{pkr();$('#pk').hidden=false};
+$('#bo').onclick=async()=>{try{OFF[cur.id]?await undl(cur.id):await dl(cur);upd();$('#vimg').src=S(cur)}catch(e){toast('Não foi possível baixar agora')}};
+const kw=p=>p.t.replace(/[^\p{L}\s]/gu,' ').replace(/\b(img|dsc|jpg|jpeg|png)\b/gi,' ').split(/\s+/).filter(x=>x.length>3).slice(0,3).join(' '),topic=p=>(p.q||kw(p)||'').toLowerCase();
+let rel={};
+function relStart(p){rel={id:p.id,seen:new Set([p.id]),offs:{},busy:false,end:false,terms:[...new Set([kw(p),p.q].filter(Boolean))].slice(0,2)};$('#rg').innerHTML='';loadRel()}
+async function loadRel(){const r=rel;if(r.busy||r.end)return;r.busy=true;$('#rsp').hidden=false;
+ try{const rs=await Promise.all(r.terms.map(t=>{const o=r.offs[t]||0;r.offs[t]=o+30;return fetchTerm(t,o).catch(()=>null)}));
+  if(rel!==r)return;if(rs.every(a=>a===null))throw 0;
+  const out=[];rs.forEach(a=>(a||[]).forEach(p=>{if(!r.seen.has(p.id)){r.seen.add(p.id);P[p.id]=P[p.id]||p;out.push(p)}}));
+  if(!out.length)r.end=true;$('#rg').insertAdjacentHTML('beforeend',out.map(card).join(''))}
+ catch(e){r.end=true;if(rel===r&&!$('#rg').children.length)$('#rg').innerHTML=Object.values(OFF).filter(x=>x.id!=r.id).slice(0,40).map(card).join('')}
+ if(rel===r){r.busy=false;$('#rsp').hidden=true}}
+$('#vw').addEventListener('scroll',()=>{const v=$('#vw');if(v.scrollTop+v.clientHeight>v.scrollHeight-900)loadRel()},{passive:true});
+$('#bm').onclick=()=>{const w=kw(cur);$('#vw').hidden=true;search(w||cur.t)};
+function gc(){const u=new Set(D.albums.flatMap(a=>a.ids));for(const k in D.pins)if(!u.has(k))delete D.pins[k]}
+function pkr(){$('#pl').innerHTML=D.albums.map(a=>`<label class=li><input type=checkbox data-a="${a.id}" ${a.ids.includes(cur.id)?'checked':''}>${esc(a.name)}<small>${a.ids.length}</small></label>`).join('')}
+$('#pl').onchange=e=>{const a=D.albums.find(x=>x.id==e.target.dataset.a);if(!a)return;
+ if(e.target.checked){a.ids.unshift(cur.id);D.pins[cur.id]=cur;if(ST.auto)dl(cur).then(()=>{upd();renderOff()}).catch(()=>{})}else a.ids=a.ids.filter(i=>i!=cur.id);
+ gc();V('pin_d',D);upd();pkr();renderAlg()};
+$('#pn').onsubmit=e=>{e.preventDefault();const n=$('#pi').value.trim();if(!n)return;D.albums.push({id:'a'+Date.now(),name:n,ids:[]});V('pin_d',D);$('#pi').value='';pkr()};
+$('#px').onclick=()=>{$('#pk').hidden=true;upd()};
+function renderAlb(){$('#albs').innerHTML=D.albums.map(a=>{const c=D.pins[a.ids[0]];return`<div class=ab data-a="${a.id}"><div class=cv>${c?`<img src="${S(c)}" alt="">`:'📌'}</div><b>${esc(a.name)}</b><small>${a.ids.length} pins</small></div>`}).join('');
+ $('#al').hidden=!!curAlb;$('#ad').hidden=!curAlb}
+$('#albs').onclick=e=>{const a=e.target.closest('.ab');if(a)openAlb(a.dataset.a)};
+function openAlb(id){const a=D.albums.find(x=>x.id==id);if(!a){curAlb=null;return renderAlb()}curAlb=id;$('#al').hidden=true;$('#ad').hidden=false;$('#an').textContent=a.name;
+ $('#agrid').innerHTML=a.ids.map(i=>D.pins[i]).filter(Boolean).map(card).join('');$('#aem').hidden=a.ids.length>0}
+$('#ab').onclick=()=>{curAlb=null;renderAlb()};
+$('#ren').onclick=()=>{const a=D.albums.find(x=>x.id==curAlb),n=prompt('Nome do álbum',a.name);if(n&&n.trim()){a.name=n.trim();V('pin_d',D);openAlb(curAlb)}};
+$('#del').onclick=()=>{if(!confirm('Apagar este álbum?'))return;D.albums=D.albums.filter(x=>x.id!=curAlb);if(!D.albums.length)D.albums.push({id:'a0',name:'Salvos',ids:[]});gc();V('pin_d',D);curAlb=null;renderAlb()};
+$('#dal').onclick=()=>{const a=D.albums.find(x=>x.id==curAlb);dlMany(a.ids.map(i=>D.pins[i]))};
+// ---------- Offline ----------
+function renderOff(){const sv=Object.keys(D.pins),have=sv.filter(i=>OFF[i]).length;
+ $('#osv').textContent=`${have} de ${sv.length} imagens salvas estão offline`;$('#auto').checked=ST.auto;
+ $('#ocnt').textContent=Object.keys(OFF).length+' imagens no aparelho';$('#og').innerHTML=Object.values(OFF).map(card).join('')}
+$('#auto').onchange=e=>{ST.auto=e.target.checked;V('pin_s',ST);if(ST.auto)dlMany(Object.values(D.pins))};
+$('#dsv').onclick=()=>dlMany(Object.values(D.pins));
+$('#gen').onclick=async()=>{const b=$('#gen');b.disabled=true;const out=[],ids=new Set(),o={};
+ try{for(let t=0;t<16&&out.length<200;t++){const rs=await Promise.all(pick().map(x=>{const k=o[x]||0;o[x]=k+30;return fetchTerm(x,k).catch(()=>[])}));
+  rs.flat().forEach(p=>{if(!ids.has(p.id)&&!OFF[p.id]){ids.add(p.id);P[p.id]=p;out.push(p)}});$('#gst').textContent=`Buscando… ${Math.min(out.length,200)}/200`}}catch(e){}
+ sug=out.slice(0,200);$('#gst').textContent=sug.length?`${sug.length} sugestões prontas`:'Sem conexão ou sem resultados. Tente de novo.';
+ $('#sg').innerHTML=sug.map(card).join('');$('#dall').hidden=!sug.length;$('#dall').textContent=`⬇ Baixar todas (${sug.length})`;b.disabled=false};
+$('#dall').onclick=()=>dlMany(sug);
+$('#clr').onclick=async()=>{if(!confirm('Apagar todas as imagens baixadas? Seus álbuns continuam.'))return;await tx('readwrite',s=>s.clear());for(const k in OFF)undl2(k);renderOff()};
+function undl2(k){if(BU[k]){URL.revokeObjectURL(BU[k]);delete BU[k]}delete OFF[k]}
+// ---------- Fontes de imagens ----------
+function renderK(){$('#kpx').value=K.px;$('#kpb').value=K.pb;$('#kc').checked=K.c;$('#kl').value=K.lang}
+$('#ksv').onclick=()=>{K.px=$('#kpx').value.trim();K.pb=$('#kpb').value.trim();K.c=$('#kc').checked;K.lang=$('#kl').value;V('pin_k',K);toast('Fontes salvas');mode={t:'home'};chip();go('home');feed(true)};
+// ---------- Tema claro/escuro ----------
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#th').textContent=t=='dark'?'☀️':'🌙';$('#tc').content=t=='dark'?'#0e1620':'#1f93ee'}
+$('#th').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';try{localStorage.pin_t=t}catch(e){}applyTheme(t)};
+applyTheme(document.documentElement.dataset.theme);
+// ---------- Limpar algoritmo ----------
+$('#rst').onclick=()=>{if(!confirm('Limpar o algoritmo? As pesquisas guardadas serão esquecidas. Seus pins salvos continuam e o feed segue considerando eles.'))return;F={terms:{}};V('pin_f',F);renderAlg();$('#q').value='';mode={t:'home'};chip();toast('Algoritmo limpo. Pins salvos mantidos');go('home');feed(true)};
+$('#ints').onclick=e=>{const k=e.target.dataset.k;if(k){delete F.terms[k];V('pin_f',F);renderAlg()}};
+// ---------- Início ----------
+(async()=>{
+ try{(await tx('readonly',s=>s.getAll())||[]).forEach(r=>{OFF[r.id]=r.meta;BU[r.id]=URL.createObjectURL(r.blob)})}catch(e){}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ renderK();renderAlb();renderAlg();renderOff();feed(true)})();
+</script></body></html>
