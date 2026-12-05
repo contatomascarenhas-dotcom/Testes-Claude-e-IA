@@ -15,7 +15,7 @@ button,a.bt{border:0;border-radius:24px;padding:11px 16px;background:var(--cd);c
 button.pri{background:var(--r);color:#fff;font-weight:600}
 input[type=text],input[type=search],input:not([type]){width:100%;min-width:0;-webkit-appearance:none;appearance:none;border:0;border-radius:24px;background:var(--cd);padding:12px 16px;outline:0}
 .ic{flex:none;width:40px;height:40px;padding:0;border-radius:50%;font-size:18px}
-.top{display:flex;align-items:center;gap:10px}.lg{color:var(--r);font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}#f{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:10px}.lg{background:none;padding:0;border-radius:0;color:var(--r);font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}#f{flex:1;min-width:0}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
 #chip{margin-top:8px}#chip button{padding:6px 12px}
 main{padding:4px 8px}
@@ -35,9 +35,10 @@ main{padding:4px 8px}
 .ab img{width:100%;height:100%;object-fit:cover}.ab b{display:block;margin-top:4px}
 .ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 10px 20px}
 .ov[hidden],[hidden]{display:none!important}#pk{z-index:30;align-items:center}
-.vb{background:var(--bg);border-radius:24px;padding:12px;width:100%;max-width:520px;position:relative}
+.vb{background:var(--bg);border-radius:24px;padding:12px;width:100%;max-width:560px;position:relative}
+.vb .g{column-count:2}
 .vb>img{width:100%;border-radius:16px;display:block;background:var(--cd)}.vb h3{margin:10px 4px}
-.x{position:absolute;top:18px;right:18px;z-index:2;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.9);color:#111}
+.x{position:sticky;top:8px;float:right;margin:6px 6px -44px 0;z-index:3;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .li{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--cd)}.li small{margin-left:auto}
 .ch{display:inline-flex;gap:6px;align-items:center;background:var(--bg);border-radius:20px;padding:6px 12px;margin:3px}
 #bar{position:fixed;top:0;left:0;right:0;width:100%;height:4px;z-index:50;appearance:none;border:0}
@@ -49,7 +50,7 @@ h2{margin:14px 6px 4px;font-size:24px;font-weight:800;letter-spacing:-.02em}
 .card h3{font-size:18px;font-weight:700}button{font-weight:600}.vb h3{font-weight:700;font-size:18px}
 </style></head><body>
 <progress id=bar max=100 value=0 hidden></progress>
-<header id=hd><div class=top><b class=lg>Imagens Leo</b><form id=f><input id=q type=search enterkeyhint=search placeholder="Pesquisar imagens" autocomplete=off></form><button id=th class=ic aria-label="Alternar modo claro e escuro"></button></div><div id=chip hidden></div></header>
+<header id=hd><div class=top><button id=lg class=lg aria-label="Voltar ao feed">Imagens Leo</button><form id=f><input id=q type=search enterkeyhint=search placeholder="Pesquisar imagens" autocomplete=off></form><button id=th class=ic aria-label="Alternar modo claro e escuro"></button></div><div id=chip hidden></div></header>
 <main>
 <section id=v-home><div id=offb class=card hidden>Sem conexão: mostrando suas imagens baixadas.</div><div id=grid class=g></div><div id=sp class=cen hidden>Carregando…</div></section>
 <section id=v-off hidden>
@@ -68,7 +69,7 @@ h2{margin:14px 6px 4px;font-size:24px;font-weight:800;letter-spacing:-.02em}
 </section>
 <section id=v-alg hidden>
  <h2>Ajustes</h2>
- <div class=card><h3>Algoritmo</h3><p>Seu feed segue o que você pesquisa. Quanto mais você busca um tema, mais ele aparece no Início.</p>
+ <div class=card><h3>Algoritmo</h3><p>Seu feed segue o que você pesquisa e o que você salva. Quanto mais um tema aparece, mais ele volta no Início.</p>
   <div id=ints></div><div class=row><button id=rst class=pri>🧹 Limpar algoritmo</button></div></div>
  <div class=card><h3>Fontes de imagens</h3>
   <p class=mu>Para fotos de alta qualidade, cole chaves gratuitas do Pexels e do Pixabay. O Pinterest não libera suas imagens para um site simples como este.</p>
@@ -84,7 +85,8 @@ h2{margin:14px 6px 4px;font-size:24px;font-weight:800;letter-spacing:-.02em}
 
 <div id=vw class=ov hidden><div class=vb><button class=x id=vx>✕</button><img id=vimg alt=""><h3 id=vt></h3>
  <div class=row><button id=bs class=pri></button><button id=bo></button></div>
- <div class=row><button id=bm>🔎 Parecidos</button><a id=bl class=bt target=_blank rel=noopener>↗ Fonte</a></div></div></div>
+ <div class=row><button id=bm>🔎 Parecidos</button><a id=bl class=bt target=_blank rel=noopener>↗ Fonte</a></div>
+ <h3 style="margin:18px 4px 8px">Mais como este</h3><div id=rg class=g></div><div id=rsp class=cen hidden>Carregando…</div></div></div>
 <div id=pk class=ov hidden><div class=vb><button class=x id=px>✕</button><h3>Salvar em…</h3><div id=pl></div>
  <form id=pn class=row><input id=pi placeholder="Novo álbum" maxlength=40><button class=pri style="flex:0 0 auto">Criar</button></form></div></div>
 <div id=toast hidden></div>
@@ -126,13 +128,15 @@ async function fetchTerm(t,off){const pg=off/30+1,jobs=[];
  if(K.px)jobs.push(srcPx(t,pg));if(K.pb)jobs.push(srcPb(t,pg));if(K.c||!jobs.length)jobs.push(srcC(t,off));
  const rs=await Promise.allSettled(jobs),ok=rs.filter(r=>r.status=='fulfilled').map(r=>r.value);
  rs.forEach(r=>{if(r.status=='rejected'&&r.reason&&r.reason.src)toast(r.reason.message)});
- if(!ok.length)throw 0;const out=[];for(let i=0;ok.some(a=>i<a.length);i++)ok.forEach(a=>a[i]&&out.push(a[i]));return out}
+ if(!ok.length)throw 0;const out=[];for(let i=0;ok.some(a=>i<a.length);i++)ok.forEach(a=>a[i]&&out.push(a[i]));out.forEach(p=>p.q=t);return out}
 // ---------- Algoritmo (segue as pesquisas) ----------
 function learn(q){q=q.toLowerCase();for(const k in F.terms){F.terms[k]*=.95;if(F.terms[k]<.2)delete F.terms[k]}F.terms[q]=(F.terms[q]||0)+1;V('pin_f',F);renderAlg()}
-function pick(){const ts=Object.entries(F.terms),tot=ts.reduce((a,[,w])=>a+w,0),out=[];
+function weights(){const w={...F.terms};Object.values(D.pins).forEach(p=>{const k=topic(p);if(k)w[k]=(w[k]||0)+.6});return w}
+function pick(){const ts=Object.entries(weights()),tot=ts.reduce((a,[,w])=>a+w,0),out=[];
  for(let i=0;i<3;i++){let t;if(ts.length&&Math.random()<.75){let r=Math.random()*tot;for(const[k,w]of ts){if((r-=w)<=0){t=k;break}}t=t||ts[0][0]}else t=defs()[Math.random()*defs().length|0];if(!out.includes(t))out.push(t)}return out}
-function renderAlg(){const ts=Object.entries(F.terms).sort((a,b)=>b[1]-a[1]);
- $('#ints').innerHTML=ts.length?ts.map(([k])=>`<span class=ch>${esc(k)} <button data-k="${esc(k)}" style="padding:0 6px;background:none">✕</button></span>`).join(''):'<p class=mu>Algoritmo limpo: o Início mostra temas variados.</p>'}
+function renderAlg(){const ts=Object.entries(F.terms).sort((a,b)=>b[1]-a[1]),sv={};
+ Object.values(D.pins).forEach(p=>{const k=topic(p);if(k)sv[k]=(sv[k]||0)+1});const ss=Object.entries(sv).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $('#ints').innerHTML=(ts.length?'<p class=mu>Das suas pesquisas:</p>'+ts.map(([k])=>`<span class=ch>${esc(k)} <button data-k="${esc(k)}" style="padding:0 6px;background:none">✕</button></span>`).join(''):'<p class=mu>Nenhuma pesquisa guardada.</p>')+(ss.length?'<p class=mu>Dos seus pins salvos:</p>'+ss.map(([k])=>`<span class=ch>${esc(k)}</span>`).join(''):'')}
 // ---------- Feed ----------
 async function more(){const ts=mode.t=='search'?[mode.q]:pick();
  const rs=await Promise.all(ts.map(t=>{const o=offs[t]||0;offs[t]=o+30;return fetchTerm(t,o).catch(()=>null)}));
@@ -148,6 +152,7 @@ async function feed(reset){if(busy||(end&&!reset))return;
  if(!end&&document.body.scrollHeight<innerHeight*1.5)feed()}
 addEventListener('scroll',()=>{if(!$('#v-home').hidden&&innerHeight+scrollY>document.body.scrollHeight-1200)feed()},{passive:true});
 function chip(){const c=$('#chip');if(mode.t=='search'){c.hidden=false;c.innerHTML=`<button>Resultados: ${esc(mode.q)} ✕</button>`}else c.hidden=true}
+$('#lg').onclick=()=>{$('#q').value='';$('#q').blur();mode={t:'home'};chip();go('home');feed(true)};
 $('#chip').onclick=()=>{mode={t:'home'};chip();feed(true)};
 function search(q){q=q.trim();if(!q)return;learn(q);mode={t:'search',q};chip();go('home');feed(true)}
 $('#f').onsubmit=e=>{e.preventDefault();$('#q').blur();search($('#q').value)};
@@ -159,18 +164,29 @@ document.querySelector('.bn').onclick=e=>{const b=e.target.closest('button');if(
 const find=id=>P[id]||D.pins[id]||OFF[id];
 document.addEventListener('click',e=>{const c=e.target.closest('.pin');if(c)view(find(c.dataset.id))});
 document.addEventListener('error',e=>{if(e.target.tagName=='IMG'&&e.target.closest('.pin'))e.target.closest('.pin').remove()},true);
-function view(p){if(!p)return;cur=p;$('#vimg').src=S(p);$('#vt').textContent=p.t;$('#bl').href=p.l||'#';upd();$('#vw').hidden=false}
+function view(p){if(!p)return;cur=p;$('#vimg').src=S(p);$('#vt').textContent=p.t;$('#bl').href=p.l||'#';upd();$('#vw').hidden=false;$('#vw').scrollTop=0;relStart(p)}
 function upd(){const n=D.albums.filter(a=>a.ids.includes(cur.id)).length;$('#bs').textContent=n?`✓ Salvo (${n})`:'💾 Salvar';$('#bo').textContent=OFF[cur.id]?'✓ Offline · remover':'⬇ Baixar offline'}
 function closeV(){$('#vw').hidden=true;renderAlb();if(curAlb)openAlb(curAlb);renderOff()}
 $('#vx').onclick=closeV;$('#vw').onclick=e=>{if(e.target==$('#vw'))closeV()};
 $('#bs').onclick=()=>{pkr();$('#pk').hidden=false};
 $('#bo').onclick=async()=>{try{OFF[cur.id]?await undl(cur.id):await dl(cur);upd();$('#vimg').src=S(cur)}catch(e){toast('Não foi possível baixar agora')}};
-$('#bm').onclick=()=>{const w=cur.t.replace(/\b(img|dsc|jpg|jpeg|png)\b|\d+/gi,' ').split(/\s+/).filter(x=>x.length>3).slice(0,3).join(' ');$('#vw').hidden=true;search(w||cur.t)};
+const kw=p=>p.t.replace(/[^\p{L}\s]/gu,' ').replace(/\b(img|dsc|jpg|jpeg|png)\b/gi,' ').split(/\s+/).filter(x=>x.length>3).slice(0,3).join(' '),topic=p=>(p.q||kw(p)||'').toLowerCase();
+let rel={};
+function relStart(p){rel={id:p.id,seen:new Set([p.id]),offs:{},busy:false,end:false,terms:[...new Set([kw(p),p.q].filter(Boolean))].slice(0,2)};$('#rg').innerHTML='';loadRel()}
+async function loadRel(){const r=rel;if(r.busy||r.end)return;r.busy=true;$('#rsp').hidden=false;
+ try{const rs=await Promise.all(r.terms.map(t=>{const o=r.offs[t]||0;r.offs[t]=o+30;return fetchTerm(t,o).catch(()=>null)}));
+  if(rel!==r)return;if(rs.every(a=>a===null))throw 0;
+  const out=[];rs.forEach(a=>(a||[]).forEach(p=>{if(!r.seen.has(p.id)){r.seen.add(p.id);P[p.id]=P[p.id]||p;out.push(p)}}));
+  if(!out.length)r.end=true;$('#rg').insertAdjacentHTML('beforeend',out.map(card).join(''))}
+ catch(e){r.end=true;if(rel===r&&!$('#rg').children.length)$('#rg').innerHTML=Object.values(OFF).filter(x=>x.id!=r.id).slice(0,40).map(card).join('')}
+ if(rel===r){r.busy=false;$('#rsp').hidden=true}}
+$('#vw').addEventListener('scroll',()=>{const v=$('#vw');if(v.scrollTop+v.clientHeight>v.scrollHeight-900)loadRel()},{passive:true});
+$('#bm').onclick=()=>{const w=kw(cur);$('#vw').hidden=true;search(w||cur.t)};
 function gc(){const u=new Set(D.albums.flatMap(a=>a.ids));for(const k in D.pins)if(!u.has(k))delete D.pins[k]}
 function pkr(){$('#pl').innerHTML=D.albums.map(a=>`<label class=li><input type=checkbox data-a="${a.id}" ${a.ids.includes(cur.id)?'checked':''}>${esc(a.name)}<small>${a.ids.length}</small></label>`).join('')}
 $('#pl').onchange=e=>{const a=D.albums.find(x=>x.id==e.target.dataset.a);if(!a)return;
  if(e.target.checked){a.ids.unshift(cur.id);D.pins[cur.id]=cur;if(ST.auto)dl(cur).then(()=>{upd();renderOff()}).catch(()=>{})}else a.ids=a.ids.filter(i=>i!=cur.id);
- gc();V('pin_d',D);upd();pkr()};
+ gc();V('pin_d',D);upd();pkr();renderAlg()};
 $('#pn').onsubmit=e=>{e.preventDefault();const n=$('#pi').value.trim();if(!n)return;D.albums.push({id:'a'+Date.now(),name:n,ids:[]});V('pin_d',D);$('#pi').value='';pkr()};
 $('#px').onclick=()=>{$('#pk').hidden=true;upd()};
 function renderAlb(){$('#albs').innerHTML=D.albums.map(a=>{const c=D.pins[a.ids[0]];return`<div class=ab data-a="${a.id}"><div class=cv>${c?`<img src="${S(c)}" alt="">`:'📌'}</div><b>${esc(a.name)}</b><small>${a.ids.length} pins</small></div>`}).join('');
@@ -204,7 +220,7 @@ function applyTheme(t){document.documentElement.dataset.theme=t;$('#th').textCon
 $('#th').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';try{localStorage.pin_t=t}catch(e){}applyTheme(t)};
 applyTheme(document.documentElement.dataset.theme);
 // ---------- Limpar algoritmo ----------
-$('#rst').onclick=()=>{if(!confirm('Limpar o algoritmo? O Início volta ao padrão.'))return;F={terms:{}};V('pin_f',F);renderAlg();mode={t:'home'};chip();toast('Algoritmo limpo');go('home');feed(true)};
+$('#rst').onclick=()=>{if(!confirm('Limpar o algoritmo? As pesquisas guardadas serão esquecidas. Seus pins salvos continuam e o feed segue considerando eles.'))return;F={terms:{}};V('pin_f',F);renderAlg();$('#q').value='';mode={t:'home'};chip();toast('Algoritmo limpo. Pins salvos mantidos');go('home');feed(true)};
 $('#ints').onclick=e=>{const k=e.target.dataset.k;if(k){delete F.terms[k];V('pin_f',F);renderAlg()}};
 // ---------- Início ----------
 (async()=>{
