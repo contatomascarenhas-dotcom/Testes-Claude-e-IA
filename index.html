@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Criador de RPG</title>
+<style>
+:root{--bg:#2b2b2b;--p:#333;--p2:#3d3d3d;--t:#e6e6e6;--d:#a0a0a0;--a:#4a90d9;--s:#2f5f9e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:14px -apple-system,system-ui,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{flex:1;overflow:auto;padding:8px;-webkit-overflow-scrolling:touch}
+header{padding:9px 12px;background:#222;font-weight:600;font-size:15px}nav{display:flex;background:#222}nav button{flex:1;padding:13px 2px;background:none;border:0;border-radius:0;color:var(--d)}nav .on{color:#fff;background:var(--s)}
+button,select,input,textarea{font:inherit;color:var(--t);background:var(--p2);border:1px solid #1c1c1c;border-radius:6px;padding:8px 10px}
+input,textarea,select{font-size:16px}button.a{background:var(--s)}button.r{background:#8a3030}
+canvas{background:#161616;width:100%;max-width:640px;touch-action:none;display:block;margin:auto}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.d{color:var(--d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
+.cell{background:var(--p);border:2px solid var(--p);border-radius:6px;padding:4px;text-align:center;font-size:11px;overflow:hidden}.cell.on{border-color:var(--a)}
+.cell img{width:100%;height:72px;object-fit:contain;background:repeating-conic-gradient(#999 0 25%,#ccc 0 50%) 0/12px 12px}
+.card{background:var(--p);border-radius:8px;padding:8px;margin:6px 0}
+.sw{width:42px;height:42px;border:3px solid var(--p);border-radius:6px;overflow:hidden}.sw.on{border-color:var(--a)}.sw img{width:100%;height:100%;object-fit:cover}
+#modal:empty{display:none}#modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}#modal .card{width:100%;max-width:420px;max-height:90%;overflow:auto}
+#box{display:none;background:#101542;border:2px solid #fff;border-radius:8px;padding:12px;margin:8px auto;max-width:640px;white-space:pre-wrap;font-size:16px}
+#dp{display:grid;grid-template-columns:repeat(3,70px);grid-template-areas:". u ." "l a r" ". d .";gap:6px;justify-content:center;margin:10px}#dp button{height:58px;font-size:20px}
+</style></head><body>
+<header>Criador de RPG</header>
+<main id="m"></main>
+<nav><button data-v="map" onclick="go('map')">Mapa</button><button data-v="sp" onclick="go('sp')">Sprites</button><button data-v="db" onclick="go('db')">Banco</button><button data-v="play" onclick="go('play')">▶ Jogar</button></nav>
+<div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s),T=32,W=16,H=12,COL=['#58a046','#3470c8','#e0cb8e','#78788a','#b07c48','#2e7836'],BLK=[0,1,0,1,0,1],NM=['Grama','Água','Areia','Parede','Piso','Árvore'],pad=n=>String(n).padStart(3,'0');
+let S,db,view='map',mode='paint',pal=0,RES=[],selSp=0,P,B=0,IM={},down=0,Q=[],CB=0,msgOn=0,busy='',OPT={rm:1,png:1,uso:'pj'},QV='',SW={},RUN=0,BR,EVD,EVI,LEAD=0,ZM=1,PM0=0;
+const idb=()=>new Promise(r=>{try{const q=indexedDB.open('rpgmz',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(0)}catch(e){r(0)}});
+function save(){clearTimeout(save.t);save.t=setTimeout(()=>{try{db&&db.transaction('k','readwrite').objectStore('k').put(S,'p')}catch(e){}},300)}
+const blank=()=>[...Array(H)].map((_,y)=>[...Array(W)].map((_,x)=>x==0||y==0||x==W-1||y==H-1?5:0));
+function init(){return{sp:[],ac:[{id:1,name:'Herói',sp:0,hp:100,atk:12,df:4}],en:[{id:1,name:'Slime',sp:0,hp:40,atk:9,df:2,exp:12,gold:15}],tl:[],gold:0,tn:99,n:0,mn:1,cm:1,maps:[{id:1,name:'Mapa 1',g:blank(),ev:[{x:5,y:4,sp:0,trig:0,sw:0,cmds:[{c:'text',txt:'Olá! Busque sprites na aba Sprites e use-os aqui.'}]}]}]}}
+(async()=>{db=await idb();S=db?await new Promise(r=>{const q=db.transaction('k').objectStore('k').get('p');q.onsuccess=()=>r(q.result);q.onerror=()=>r()}):0;S=S||init();if(!S.maps){S.maps=[{id:1,name:'Mapa 1',g:S.g,ev:S.ev}];S.cm=1;S.mn=1;delete S.g;delete S.ev}wire();S.maps.forEach(m=>m.ev.forEach(mig));go('map')})();
+function mig(e){if(!e.cmds){e.cmds=[];e.trig=0;e.sw=0;if(e.txt)e.cmds.push({c:'text',txt:e.txt});if(e.en)e.cmds.push({c:'battle',en:e.en,bg:e.bg||0},{c:'erase'})}}
+const spOf=id=>S.sp.find(a=>a.id==id),lead=()=>S.ac.find(a=>a.id==LEAD)||S.ac.find(a=>a.sp&&spOf(a.sp))||S.ac[0];
+function img(id){if(!id)return 0;let i=IM[id];if(!i){const s=spOf(id);if(!s)return 0;i=IM[id]=new Image();i.onload=()=>draw();i.src=s.img}return i.complete&&i.naturalWidth?i:0}
+function go(v){if(PM0){S.cm=PM0;PM0=0}view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));B=0;({map:vMap,sp:vSp,db:vDb,play:vPlay})[v]()}
+const msg=t=>{busy=t;const s=$('#st');if(s)s.textContent=t};
+const so=(v,z)=>`<option value="0">${z}</option>`+S.sp.map(s=>`<option value="${s.id}" ${s.id==v?'selected':''}>${s.name}</option>`).join('');
+/* ---------- desenho ---------- */
+function spr(x,id,i,j,col){const m=img(id);if(!m){if(col){x.fillStyle=col;x.beginPath();x.arc(i*T+16,j*T+18,10,0,7);x.fill()}return}const k=Math.min(T*1.2/m.width,T*1.6/m.height),w=m.width*k,h=m.height*k;x.drawImage(m,i*T+(T-w)/2,j*T+T-h,w,h)}
+function tile(x,i,j,id){if(id>=100){const t=S.tl.find(a=>a.id==id),m=t&&img(t.sp);if(m){x.drawImage(m,i*T,j*T,T,T);return}x.fillStyle='#a3a'}else x.fillStyle=COL[id];x.fillRect(i*T,j*T,T,T);if(id==5){x.fillStyle='#1f5a26';x.beginPath();x.arc(i*T+16,j*T+14,11,0,7);x.fill()}if(id==1){x.fillStyle='#8fb8f0';x.fillRect(i*T+6,j*T+10,10,2)}}
+function drawMap(c){const x=c.getContext('2d');for(let j=0;j<H;j++)for(let i=0;i<W;i++)tile(x,i,j,S.g[j][i]);S.ev.forEach(e=>{if(view=='play'&&!on(e))return;spr(x,e.sp,e.x,e.y,view=='map'?'#e8a33d':0);if(view=='map'&&mode=='ev'){x.strokeStyle='#6af';x.strokeRect(e.x*T+1,e.y*T+1,T-2,T-2)}})}
+function drawB(x){const w=W*T,h=H*T,b=img(B.bg),A=lead();if(b){const k=Math.max(w/b.width,h/b.height);x.drawImage(b,(w-b.width*k)/2,(h-b.height*k)/2,b.width*k,b.height*k)}else{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#456aa0');g.addColorStop(1,'#243a28');x.fillStyle=g;x.fillRect(0,0,w,h)}
+const s=img(B.e.sp);if(s){const k=Math.min(220/s.width,220/s.height),a=s.width*k,c=s.height*k;x.drawImage(s,(w-a)/2,250-c,a,c)}else{x.fillStyle='#c55';x.beginPath();x.arc(w/2,190,50,0,7);x.fill()}
+x.fillStyle='#000a';x.fillRect(0,h-64,w,64);x.fillStyle='#fff';x.font='bold 15px sans-serif';x.fillText(`${B.e.name}  HP ${Math.max(0,B.eh)}/${B.e.hp}`,12,h-40);x.fillText(`${A.name}  HP ${Math.max(0,A.cur)}/${A.hp}`,12,h-16)}
+function draw(){const c=$('#c');if(!c)return;if(view=='play'&&B){drawB(c.getContext('2d'));return}drawMap(c);if(view=='play'){const A=lead();spr(c.getContext('2d'),A.sp,P.x,P.y,'#4a90d9')}}
+/* ---------- mapa ---------- */
+function vMap(){$('#m').innerHTML=`<div class="row"><select onchange="S.cm=+this.value;save();vMap()">${S.maps.map(m=>opt(m,S.cm)).join('')}</select><button onclick="newMap()">+ Mapa</button><button onclick="renMap()">Nome</button><button class="r" onclick="delMap()">Excluir</button></div>
+<div class="row"><button class="${mode=='paint'?'a':''}" onclick="mode='paint';vMap()">Pintar</button><button class="${mode=='ev'?'a':''}" onclick="mode='ev';vMap()">Eventos</button><button class="${mode=='pan'?'a':''}" onclick="mode='pan';vMap()">Mover</button><button onclick="zm(-1)">−</button><button onclick="zm(1)">+</button></div>
+<div class="d">${mode=='ev'?'Toque numa célula para criar/editar um evento':mode=='pan'?'Arraste para rolar o mapa':'Escolha um tile e arraste no mapa'}</div>
+<div style="overflow:auto;max-height:60vh;border:1px solid #111"><canvas id="c" width="${W*T}" height="${H*T}" style="width:${ZM*100}%;max-width:none;margin:0;touch-action:${mode=='paint'?'none':'auto'}"></canvas></div>
+<div class="row">${COL.map((c,i)=>`<div class="sw ${pal==i?'on':''}" style="background:${c}" onclick="pal=${i};vMap()"></div>`).join('')}${S.tl.map(t=>`<div class="sw ${pal==t.id?'on':''}" onclick="pal=${t.id};vMap()"><img src="${(spOf(t.sp)||{}).img}"></div>`).join('')}</div>
+<div class="d">Tiles novos: aba Sprites → toque num sprite → Tile.</div>`;
+const c=$('#c'),cell=e=>{const r=c.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H)]};
+const act=e=>{const[x,y]=cell(e);if(x<0||y<0||x>=W||y>=H)return;if(mode=='paint'){if(S.g[y][x]!=pal){S.g[y][x]=pal;save();drawMap(c)}}};
+c.onpointerdown=e=>{if(mode!='paint')return;c.setPointerCapture(e.pointerId);down=1;act(e)};c.onpointermove=e=>down&&act(e);c.onpointerup=()=>down=0;c.onclick=e=>{if(mode!='ev')return;const[x,y]=cell(e);if(x>=0&&y>=0&&x<W&&y<H)evForm(x,y)};drawMap(c)}
+const CM={text:['Mostrar texto',[['txt','t','Texto']],{txt:''}],battle:['Começar batalha',[['en','e','Inimigo'],['bg','s','Fundo da batalha (sprite)']],{en:1,bg:0}],gold:['Alterar ouro',[['v','n','Quantia (+ ou -)']],{v:50}],tp:['Teleportar jogador',[['m','m','Mapa de destino'],['x','n','X'],['y','n','Y']],{m:0,x:1,y:1}],sw:['Controlar switch',[['id','n','Nº'],['on','b','Valor']],{id:1,on:1}],heal:['Recuperar grupo',[],{}],hero:['Mudar herói',[['id','a','Personagem']],{id:1}],wait:['Esperar (segundos)',[['v','n','Seg.']],{v:1}],erase:['Apagar evento',[],{}]};
+const TPL={'NPC que fala':[0,[{c:'text',txt:'Olá, viajante!'}]],'Baú de ouro':[0,[{c:'text',txt:'Você achou 50 G!'},{c:'gold',v:50},{c:'erase'}]],'Porta / teleporte':[1,[{c:'tp',x:1,y:1}]],'Monstro (encostar)':[1,[{c:'battle',en:1,bg:0},{c:'text',txt:'Você venceu!'},{c:'erase'}]],'Fonte de cura':[0,[{c:'text',txt:'Você se sente renovado!'},{c:'heal'}]],'Recrutar herói':[0,[{c:'text',txt:'Vou com você!'},{c:'hero',id:1},{c:'erase'}]],'Alavanca (switch 1)':[0,[{c:'text',txt:'Clique!'},{c:'sw',id:1,on:1}]],'Cena automática':[2,[{c:'text',txt:'Bem-vindo ao jogo!'}]]};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),opt=(a,v)=>`<option value="${a.id}" ${a.id==v?'selected':''}>${a.name}</option>`;
+const fld=(i,k,t,l,v)=>`<label class="d">${l}<br>`+(t=='t'?`<textarea rows="3" style="width:100%" oninput="EVD.cmds[${i}].${k}=this.value">${esc(v)}</textarea>`:t=='n'?`<input type="number" value="${v}" style="width:90px" oninput="EVD.cmds[${i}].${k}=+this.value">`:`<select onchange="EVD.cmds[${i}].${k}=+this.value">${t=='e'?S.en.map(a=>opt(a,v)).join(''):t=='a'?S.ac.map(a=>opt(a,v)).join(''):t=='m'?S.maps.map(a=>opt(a,v)).join(''):t=='s'?so(v,'(padrão)'):`<option value="1" ${v?'selected':''}>Ligado</option><option value="0" ${v?'':'selected'}>Desligado</option>`}</select>`)+'</label> ';
+function evForm(x,y){const e=S.ev.find(a=>a.x==x&&a.y==y);EVI=e?S.ev.indexOf(e):-1;EVD=e?JSON.parse(JSON.stringify(e)):{x,y,sp:0,trig:0,sw:0,cmds:[]};evUI()}
+function evUI(){const e=EVD,g=['Botão A (falar/agir)','Encostar','Automático'];$('#modal').innerHTML=`<div class="card"><b>Evento (${e.x},${e.y})</b>
+<div class="row"><select onchange="tpl(this.value)"><option value="">Modelo rápido…</option>${Object.keys(TPL).map(k=>`<option>${k}</option>`).join('')}</select></div>
+<div class="row">Gráfico <select onchange="EVD.sp=+this.value">${so(e.sp,'(nenhum)')}</select></div>
+<div class="row">Gatilho <select onchange="EVD.trig=+this.value">${g.map((n,i)=>`<option value="${i}" ${e.trig==i?'selected':''}>${n}</option>`).join('')}</select></div>
+<div class="row">Só aparece se o switch nº <input type="number" value="${e.sw||0}" style="width:70px" oninput="EVD.sw=+this.value"> estiver ligado (0 = sempre)</div>
+<b>Comandos</b>${e.cmds.map((c,i)=>`<div class="card" style="background:var(--p2)"><div class="row"><b style="flex:1">◆ ${CM[c.c][0]}</b><button onclick="cmv(${i},-1)">↑</button><button onclick="cmv(${i},1)">↓</button><button class="r" onclick="EVD.cmds.splice(${i},1);evUI()">✕</button></div>${CM[c.c][1].map(([k,t,l])=>fld(i,k,t,l,c[k])).join('')}</div>`).join('')}
+<div class="row"><select id="nc">${Object.keys(CM).map(k=>`<option value="${k}">${CM[k][0]}</option>`).join('')}</select><button class="a" onclick="addc()">+ Comando</button></div>
+<div class="row"><button class="a" onclick="evSave()">Salvar</button>${EVI>=0?'<button class="r" onclick="evDel()">Apagar</button>':''}<button onclick="evClose()">Fechar</button></div></div>`}
+function addc(){const k=$('#nc').value,c={c:k,...CM[k][2]};if(k=='tp')c.m=S.cm;EVD.cmds.push(c);evUI();$('#modal .card').scrollTop=1e5}
+const MP=()=>S.maps.find(m=>m.id==S.cm)||S.maps[0];
+function wire(){['g','ev'].forEach(k=>Object.defineProperty(S,k,{get:()=>MP()[k],set:v=>{MP()[k]=v},configurable:true}))}
+function newMap(){const id=++S.mn;S.maps.push({id,name:'Mapa '+id,g:blank(),ev:[]});S.cm=id;save();vMap()}
+function renMap(){const n=prompt('Nome do mapa',MP().name);if(n){MP().name=n;save();vMap()}}
+function delMap(){if(S.maps.length<2)return alert('É preciso ter pelo menos um mapa.');if(!confirm('Excluir o mapa "'+MP().name+'"?'))return;S.maps=S.maps.filter(m=>m.id!=S.cm);S.cm=S.maps[0].id;save();vMap()}
+const zm=d=>{ZM=Math.max(.5,Math.min(4,ZM*(d>0?1.25:.8)));$('#c').style.width=ZM*100+'%'};
+function tpl(k){if(!k)return;EVD.trig=TPL[k][0];EVD.cmds=JSON.parse(JSON.stringify(TPL[k][1]));EVD.cmds.forEach(c=>{if(c.c=='tp'&&!c.m)c.m=S.cm});evUI()}
+function cmv(i,d){const c=EVD.cmds,j=i+d;if(j<0||j>=c.length)return;[c[i],c[j]]=[c[j],c[i]];evUI()}
+function evSave(){if(EVI>=0)S.ev[EVI]=EVD;else S.ev.push(EVD);save();evClose()}
+function evDel(){S.ev.splice(EVI,1);save();evClose()}
+function evClose(){$('#modal').innerHTML='';drawMap($('#c'))}
+/* ---------- sprites: busca, remoção de fundo, uso ---------- */
+function vSp(){$('#m').innerHTML=`<div class="card"><div class="row"><input id="q" value="${QV}" placeholder="Nome do personagem (ex.: samurai)" style="flex:1" onchange="QV=this.value" onkeydown="event.key=='Enter'&&search()"><button class="a" onclick="search()">Buscar</button></div>
+<div class="row"><select id="uso" onchange="OPT.uso=this.value"><option value="pj">Adicionar como Personagem</option><option value="in">como Inimigo</option><option value="sp">só Sprite (evento/fundo)</option><option value="tl">como Tile (terreno)</option></select></div>
+<div class="row"><label><input type="checkbox" id="rm" ${OPT.rm?'checked':''} onchange="OPT.rm=this.checked"> remover fundo</label><label><input type="checkbox" id="png" ${OPT.png?'checked':''} onchange="OPT.png=this.checked"> só PNG</label></div>
+<div class="row"><button onclick="$('#f').click()">Do iPhone (fotos/arquivos)…</button><input id="f" type="file" accept="image/*" multiple hidden onchange="fromFile(this)"><span id="st" class="d">${busy}</span></div><div class="grid" id="rs"></div></div>
+<b>Meus sprites (${S.sp.length})</b><div class="grid" id="mine"></div><div id="sel"></div>`;$('#uso').value=OPT.uso;rs();mine()}
+const rs=()=>$('#rs').innerHTML=RES.map((r,i)=>`<div class="cell" onclick="addRes(${i})"><img src="${r.thumbnail}" loading="lazy">${(r.title||'').slice(0,22)}</div>`).join('');
+function mine(){$('#mine').innerHTML=S.sp.map(s=>`<div class="cell ${s.id==selSp?'on':''}" onclick="selSp=${s.id};mine()"><img src="${s.img}">${s.name}</div>`).join('');const s=spOf(selSp);
+$('#sel').innerHTML=s?`<div class="card"><input value="${s.name}" style="width:100%" oninput="spOf(${s.id}).name=this.value;save()" onchange="mine()"><div class="row">Usar como:<button onclick="use('pj')">Personagem</button><button onclick="use('in')">Inimigo</button><button onclick="use('tl')">Tile</button><button onclick="use('tb')">Tile bloqueado</button><button class="r" onclick="delSp(${s.id})">Excluir</button></div><div class="d">Eventos, fundo de batalha e gráficos: escolha este sprite pelo nome nos menus.</div></div>`:''}
+async function search(){const q=$('#q').value.trim();if(!q)return;QV=q;msg('Buscando…');try{const r=await fetch('https://api.openverse.org/v1/images/?page_size=24&q='+encodeURIComponent(q)+(OPT.png?'&extension=png':''));RES=(await r.json()).results||[];rs();msg(RES.length?RES.length+' resultados. Toque para adicionar.':'Nada encontrado (tente desmarcar "só PNG").')}catch(e){msg('Falha na busca: precisa de internet e da página em https (GitHub Pages).')}}
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function addRes(i){msg('Baixando…');try{finish(proc(await loadImg(RES[i].thumbnail)),(RES[i].title||'').slice(0,24))}catch(e){msg('Não consegui baixar essa (bloqueio do site). Tente outra ou use "Do iPhone".')}}
+function fromFile(inp){[...inp.files].forEach(f=>loadImg(URL.createObjectURL(f)).then(i=>finish(proc(i))).catch(()=>msg('Imagem inválida')));inp.value=''}
+function proc(im){const k=Math.min(1,256/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data,o=new Uint8ClampedArray(p);let tr=0;for(let i=3;i<p.length;i+=4)if(p[i]<250)tr++;
+if($('#rm').checked&&tr<w*h*.02){const e=[];for(let i=0;i<w;i++)e.push(i,(h-1)*w+i);for(let j=0;j<h;j++)e.push(j*w,j*w+w-1);const med=ch=>{const a=e.map(i=>p[i*4+ch]).sort((a,b)=>a-b);return a[a.length>>1]},R=med(0),G=med(1),Bl=med(2),near=i=>{const q=i*4;return(p[q]-R)**2+(p[q+1]-G)**2+(p[q+2]-Bl)**2<2800},seen=new Uint8Array(w*h),st=[];
+for(const i of e)if(!seen[i]&&near(i)){seen[i]=1;st.push(i)}
+while(st.length){const i=st.pop(),X=i%w;for(const n of[X>0?i-1:-1,X<w-1?i+1:-1,i-w,i+w])if(n>=0&&n<w*h&&!seen[n]&&near(n)){seen[n]=1;st.push(n)}}
+let cnt=0;seen.forEach(v=>cnt+=v);if(cnt<w*h*.01||cnt>w*h*.97)p.set(o);else seen.forEach((v,i)=>{if(v)p[i*4+3]=0})}
+x.putImageData(d,0,0);let x0=w,y0=h,x1=-1,y1=-1;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(p[(j*w+i)*4+3]>8){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+if(x1<0)return c.toDataURL();const t=document.createElement('canvas');t.width=x1-x0+1;t.height=y1-y0+1;t.getContext('2d').drawImage(c,x0,y0,t.width,t.height,0,0,t.width,t.height);return t.toDataURL('image/png')}
+function finish(d,nm){const s={id:++S.n,name:nm||'Sprite '+pad(S.n),img:d};S.sp.push(s);const u=$('#uso')?$('#uso').value:OPT.uso;if(u!='sp')uso(u,s,1);selSp=s.id;save();msg('Sprite adicionado!');if(view=='sp')mine()}
+function uso(u,s,ren){if(u=='pj'){const id=1+Math.max(0,...S.ac.map(a=>a.id)),n='Personagem '+pad(id);S.ac.push({id,name:n,sp:s.id,hp:100,atk:12,df:4});ren&&(s.name=n)}else if(u=='in'){const id=1+Math.max(0,...S.en.map(a=>a.id)),n='Inimigo '+pad(id);S.en.push({id,name:n,sp:s.id,hp:40,atk:9,df:2,exp:10,gold:10});ren&&(s.name=n)}else S.tl.push({id:++S.tn,sp:s.id,blk:u=='tb'})}
+function use(u){const s=spOf(selSp);if(!s)return;uso(u,s,0);save();msg('Criado! Veja em Banco / paleta do Mapa.')}
+function delSp(id){if(!confirm('Excluir este sprite?'))return;S.sp=S.sp.filter(s=>s.id!=id);delete IM[id];[...S.ac,...S.en].forEach(a=>{if(a.sp==id)a.sp=0});S.tl=S.tl.filter(t=>t.sp!=id);S.maps.forEach(m=>{m.ev.forEach(a=>{if(a.sp==id)a.sp=0;a.cmds.forEach(c=>{if(c.bg==id)c.bg=0})});m.g=m.g.map(r=>r.map(t=>t>=100&&!S.tl.find(k=>k.id==t)?0:t))});selSp=0;save();vSp()}
+/* ---------- banco de dados ---------- */
+function card(t,i,a,f){return`<div class="card"><div class="row">${a.sp&&spOf(a.sp)?`<img src="${spOf(a.sp).img}" style="width:48px;height:56px;object-fit:contain;background:#555">`:''}<select onchange="S.${t}[${i}].sp=+this.value;save();vDb()">${so(a.sp,'(sem sprite)')}</select><input value="${a.name}" oninput="S.${t}[${i}].name=this.value;save()" style="flex:1;min-width:120px"></div><div class="row">${f.map(([k,l])=>`<label>${l} <input type="number" value="${a[k]||0}" style="width:66px" oninput="S.${t}[${i}].${k}=+this.value;save()"></label>`).join('')}</div></div>`}
+function vDb(){$('#m').innerHTML=`<b>Personagens</b>`+S.ac.map((a,i)=>card('ac',i,a,[['hp','HP'],['atk','ATQ'],['df','DEF']])).join('')+`<button onclick="uso('pj',{id:0});save();vDb()">+ Personagem</button><p><b>Inimigos</b></p>`+S.en.map((a,i)=>card('en',i,a,[['hp','HP'],['atk','ATQ'],['df','DEF'],['exp','EXP'],['gold','Ouro']])).join('')+`<button onclick="uso('in',{id:0});save();vDb()">+ Inimigo</button><p class="d">Renomeie aqui os personagens que entraram com nome padrão.</p>`}
+/* ---------- jogar ---------- */
+const on=e=>!e.done&&(!e.sw||SW[e.sw]);
+const blocked=(x,y)=>{if(x<0||y<0||x>=W||y>=H)return 1;const t=S.g[y][x];if(t>=100){const k=S.tl.find(a=>a.id==t);if(k&&k.blk)return 1}else if(BLK[t])return 1;return S.ev.some(e=>on(e)&&e.x==x&&e.y==y)};
+function vPlay(){PM0=S.cm;P={x:1,y:1,d:2};SW={};RUN=0;LEAD=0;S.gold=0;S.maps.forEach(m=>m.ev.forEach(e=>{e.done=0;e.ran=0}));S.ac.forEach(a=>a.cur=a.hp);$('#m').innerHTML=`<canvas id="c" width="${W*T}" height="${H*T}"></canvas><div id="box" onclick="say()"></div><div id="ctl"></div>`;ctl();draw();auto()}
+function ctl(){$('#ctl').innerHTML=B?`<div class="row" style="justify-content:center"><button class="a" onclick="bt('atk')">Atacar</button><button onclick="bt('def')">Defender</button><button onclick="bt('run')">Fugir</button></div>`:`<div id="dp"><button style="grid-area:u" onclick="mv(0,-1,8)">▲</button><button style="grid-area:l" onclick="mv(-1,0,4)">◀</button><button class="a" style="grid-area:a" onclick="act2()">A</button><button style="grid-area:r" onclick="mv(1,0,6)">▶</button><button style="grid-area:d" onclick="mv(0,1,2)">▼</button></div>`}
+function msgs(l,cb){Q=l.slice();CB=cb;say()}
+function say(){const b=$('#box');if(!b)return;if(Q.length){b.textContent=Q.shift();b.style.display='block';msgOn=1}else if(msgOn){b.style.display='none';msgOn=0;const c=CB;CB=0;c&&c()}}
+const msgP=t=>new Promise(r=>msgs([t],r)),wait=s=>new Promise(r=>setTimeout(r,s*1000));
+const battleP=(id,bg)=>new Promise(r=>{const E=S.en.find(a=>a.id==id);if(!E)return r('win');BR=r;B={e:E,eh:E.hp,def:0,bg};ctl();draw();msgs([E.name+' apareceu!'])});
+async function run(e){if(RUN)return;RUN=1;try{for(const c of e.cmds){const k=c.c;
+if(k=='text')await msgP(c.txt);
+else if(k=='battle'){if(await battleP(c.en,c.bg)!='win')break}
+else if(k=='gold'){S.gold=Math.max(0,S.gold+c.v);await msgP((c.v>=0?'+':'')+c.v+' G (total '+S.gold+' G)')}
+else if(k=='tp'){if(S.maps.some(m=>m.id==c.m))S.cm=c.m;P.x=Math.max(0,Math.min(W-1,c.x));P.y=Math.max(0,Math.min(H-1,c.y))}
+else if(k=='sw')SW[c.id]=!!c.on;
+else if(k=='heal')S.ac.forEach(a=>a.cur=a.hp);
+else if(k=='hero')LEAD=c.id;
+else if(k=='wait')await wait(c.v);
+else if(k=='erase')e.done=1;
+draw()}}finally{RUN=0;draw();auto()}}
+function auto(){if(view!='play'||RUN||B||msgOn)return;const e=S.ev.find(e=>on(e)&&e.trig==2&&!e.ran);if(e){e.ran=1;run(e)}}
+function mv(dx,dy,d){if(msgOn||B||RUN)return;P.d=d;const x=P.x+dx,y=P.y+dy,e=S.ev.find(e=>on(e)&&e.x==x&&e.y==y);if(e&&e.trig==1){draw();return run(e)}if(!blocked(x,y)){P.x=x;P.y=y;draw();auto()}else draw()}
+function act2(){if(B||RUN)return;if(msgOn)return say();const v={2:[0,1],4:[-1,0],6:[1,0],8:[0,-1]}[P.d],e=S.ev.find(e=>on(e)&&!e.trig&&e.x==P.x+v[0]&&e.y==P.y+v[1]);if(e)run(e)}
+function endB(r,t){B=0;ctl();draw();msgs([t],()=>BR(r))}
+function bt(a){if(msgOn)return say();const A=lead(),E=B.e;let m='';
+if(a=='atk'){const d=Math.max(1,Math.round((A.atk*2-E.df)*(.9+Math.random()*.2)));B.eh-=d;m=`${A.name} causa ${d} de dano!`}
+if(a=='def'){B.def=1;m=A.name+' se defende.'}
+if(a=='run'){if(Math.random()<.5)return endB('run','Você fugiu!');m='Não conseguiu fugir!'}
+if(B.eh<=0){S.gold+=+E.gold||0;return endB('win',`Vitória! +${E.exp||0} EXP e ${E.gold||0} G (total ${S.gold} G)`)}
+const d=Math.max(1,Math.round((E.atk*2-A.df)*(.9+Math.random()*.2)*(B.def?.5:1)));B.def=0;A.cur-=d;m+=`\n${E.name} causa ${d} de dano!`;
+if(A.cur<=0){S.ac.forEach(a=>a.cur=a.hp);P={x:1,y:1,d:2};S.cm=PM0||S.cm;return endB('lose','Você foi derrotado... voltando ao início.')}
+draw();msgs([m])}
+addEventListener('keydown',e=>{if(view!='play'||B||document.activeElement.tagName=='TEXTAREA')return;const k={ArrowUp:[0,-1,8],ArrowDown:[0,1,2],ArrowLeft:[-1,0,4],ArrowRight:[1,0,6]}[e.key];if(k)mv(...k);else if(e.key==' '||e.key=='Enter')act2()});
+</script></body></html>
